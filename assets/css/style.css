@@ -1,0 +1,271 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+/* Cover */
+
+#cover{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#F1E2D1;
+
+}
+
+.logo{
+
+    width:120px;
+
+    margin-bottom:20px;
+
+}
+
+h1{
+
+    margin:15px 0;
+
+}
+
+.main-button{
+
+    margin-top:30px;
+
+    width:220px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#810B38;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+/* ===========================
+ISI UNDANGAN
+=========================== */
+
+#mainContent{
+
+    display:none;
+
+    background:#F1E2D1;
+
+}
+
+section{
+
+    padding:80px 25px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+section h2{
+
+    margin-bottom:20px;
+
+}
+
+section p{
+
+    line-height:1.8;
+
+}
+
+/* ===========================
+LIGHTBOX
+=========================== */
+
+#lightbox{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100vw;
+    height:100vh;
+
+    background:rgba(0,0,0,.9);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+#lightboxImage{
+
+    max-width:80vw;
+
+    max-height:80vh;
+
+    object-fit:contain;
+
+}
+
+#closeLightbox{
+
+    position:absolute;
+
+    top:20px;
+
+    right:30px;
+
+    font-size:35px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+#prevImage,
+#nextImage{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    color:#000;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+#prevImage{
+
+    left:-80px;
+
+}
+
+#nextImage{
+
+    right:-80px;
+
+}
+
+#prevImage:hover,
+#nextImage:hover{
+
+    transform:translateY(-50%) scale(1.1);
+
+}
+
+.lightbox-content{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+#lightboxImage{
+
+    max-width:70vw;
+
+    max-height:80vh;
+
+    border-radius:15px;
+
+    object-fit:contain;
+
+    display:block;
+
+}
+
+/* ===========================
+GALLERY
+=========================== */
+
+#gallery{
+
+    text-align:center;
+
+}
+
+#gallery .gallery-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-top:30px;
+
+}
+
+
+.gallery-item{
+
+    width:250px !important;
+
+    height:320px !important;
+
+    object-fit:cover;
+
+}
+
+.gallery-item:hover{
+
+    transform:scale(1.05);
+
+}

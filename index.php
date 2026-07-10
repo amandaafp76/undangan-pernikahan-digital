@@ -4,388 +4,237 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-        Alif & Dwi Wedding
+        Undangan Pernikahan
     </title>
 
-    <!-- Google Font -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 
 <body>
 
-    <!-- =======================
-     OPENING / COVER
-======================= -->
+    <!-- ================= COVER ================= -->
 
-    <section id="home" class="cover">
+    <section id="cover">
 
-        <div class="overlay"></div>
+        <img src="assets/images/logo-jawa.png" class="logo">
 
-        <div class="cover-content">
+        <h4>The Wedding Of</h4>
 
-            <p class="subtitle">
-                The Wedding Of
-            </p>
+        <h1>Alif & Dwi</h1>
 
-            <h1>
-                Alif
-                <span>&</span>
-                Dwi
-            </h1>
+        <p>19 November 2026</p>
 
-            <p class="date">
-                Kamis, 19 November 2026
-            </p>
+        <button class="main-button" id="openInvitation">
 
-            <div class="guest">
+            Buka Undangan
 
-                <p>Kepada Yth.</p>
-
-                <h3>Bapak/Ibu/Saudara/i</h3>
-
-                <h2 id="guestName">
-                    Tamu Undangan
-                </h2>
-
-            </div>
-
-            <button id="openInvitation">
-                🌸 Buka Undangan
-            </button>
-
-        </div>
+        </button>
 
     </section>
 
-    <!-- =======================
-     MAIN CONTENT
-======================= -->
+    <!-- ================= ISI UNDANGAN ================= -->
 
     <main id="mainContent">
 
-        <!-- Salam -->
+        <!-- HERO -->
 
-        <section class="section">
+        <section id="hero">
 
-            <h2>
-                Assalamu'alaikum
-            </h2>
+            <h1>Alif & Dwi</h1>
+
+            <p>19 November 2026</p>
+
+        </section>
+
+        <!-- SALAM -->
+
+        <section id="salam">
+
+            <h2>Assalamu'alaikum Wr. Wb.</h2>
 
             <p>
-                Dengan memohon rahmat dan ridho Allah SWT,
-                kami bermaksud menyelenggarakan pernikahan kami.
 
-                Merupakan suatu kehormatan bagi kami apabila
-                Bapak/Ibu/Saudara/i berkenan hadir.
+                Dengan memohon rahmat dan ridho Allah SWT.
+
+                Kami mengundang Bapak/Ibu/Saudara/i
+
+                untuk hadir dalam acara pernikahan kami.
+
             </p>
 
         </section>
 
-        <section class="section">
+        <!-- AYAT -->
 
-            <h2>
-                Qs. Ar-Rum: 21
-            </h2>
+        <section id="ayat">
+
+            <h2>QS. Ar-Rum : 21</h2>
 
             <p>
-                وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَهْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
-                <br>
-                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri,
-                agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
+
+                Dan di antara tanda-tanda kekuasaan-Nya
+
+                Dia menciptakan pasangan hidup untukmu.
+
             </p>
 
         </section>
 
-        <!-- Mempelai -->
+        <!-- MEMPELAI -->
 
-        <section id="couple" class="section">
+        <section id="couple">
 
-            <h2>
-                Mempelai
-            </h2>
+            <h2>Mempelai</h2>
 
-            <div class="couple">
+            <h3>M. Alif Fauzi</h3>
 
-                <div class="person">
-
-                    <img src="assets/images/pengantin-wanita.jpg">
-
-                    <h3>
-                        Dwi
-                    </h3>
-
-                    <p>
-                        Putri dari:
-                        <br>
-                        Bapak .....
-                        <br>
-                        Ibu .....
-                    </p>
-
-                </div>
-
-                <h1>
-                    &
-                </h1>
-
-                <div class="person">
-
-                    <img src="assets/images/pengantin-pria.jpg">
-
-                    <h3>
-                        Alif
-                    </h3>
-
-                    <p>
-
-                        Putra dari:
-                        <br>
-                        Bapak .....
-                        <br>
-                        Ibu .....
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Countdown -->
-
-        <section class="section">
-
-            <h2>
-                Menuju Hari Bahagia
-            </h2>
-
-            <div id="countdown">
-
-                <div>
-                    <span id="days">
-                        0
-                    </span>
-
-                    Hari
-                </div>
-
-                <div>
-                    <span id="hours">
-                        0
-                    </span>
-
-                    Jam
-                </div>
-
-                <div>
-                    <span id="minutes">
-                        0
-                    </span>
-
-                    Menit
-                </div>
-
-                <div>
-                    <span id="seconds">
-                        0
-                    </span>
-
-                    Detik
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Acara -->
-
-        <section class="section">
-
-            <h2>
-                Detail Acara
-            </h2>
-
-            <div class="card">
-
-                <h3>
-                    Akad Nikah
-                </h3>
-
-                <p>
-                    Minggu, 20 Juli 2026
-                    <br>
-                    08.00 WIB
-                </p>
-
-            </div>
+            <p>Putra dari Bapak ... & Ibu ...</p>
 
             <br>
 
-            <div class="card">
+            <h3>Dwi</h3>
 
-                <h3>
-                    Resepsi
-                </h3>
+            <p>Putri dari Bapak ... & Ibu ...</p>
 
-                <p>
-                    11.00 WIB - selesai
-                </p>
+        </section>
+
+        <!-- COUNTDOWN -->
+
+        <section id="countdown">
+
+            <h2>Menuju Hari Bahagia</h2>
+
+            <div class="countdown-box">
+
+                <div>
+                    <span id="days">0</span>
+                    <p>Hari</p>
+                </div>
+
+                <div>
+                    <span id="hours">0</span>
+                    <p>Jam</p>
+                </div>
+
+                <div>
+                    <span id="minutes">0</span>
+                    <p>Menit</p>
+                </div>
+
+                <div>
+                    <span id="seconds">0</span>
+                    <p>Detik</p>
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Gallery -->
+        <!-- ACARA -->
 
-        <section id="gallery" class="section">
+        <section id="event">
 
-            <h2>
-                Gallery
-            </h2>
+            <h2>Detail Acara</h2>
 
-            <div class="gallery">
+            <p>Akad Nikah</p>
 
-                <img src="assets/images/pengantin-wanita.jpg" class="gallery-item"
-                    alt="Galeri Foto 1">
+            <p>19 November 2026</p>
 
-                <img src="assets/images/pengantin-wanita.jpg" class="gallery-item"
-                    alt="Galeri Foto 2">
+            <p>08.00 WIB</p>
 
-                <img src="assets/images/gallery-3.jpg" class="gallery-item"
-                    alt="Galeri Foto 3">
+            <br>
+
+            <p>Resepsi</p>
+
+            <p>11.00 WIB</p>
+
+        </section>
+
+        <!-- GALERI -->
+
+        <section id="gallery">
+
+            <h2>Gallery</h2>
+
+            <div class="gallery-wrapper">
+
+                <img
+                    src="assets/images/gallery-1.jpg"
+                    class="gallery-item">
+
+                <img
+                    src="assets/images/gallery-2.jpg"
+                    class="gallery-item">
+
+                <img
+                    src="assets/images/gallery-3.jpg"
+                    class="gallery-item">
 
             </div>
 
         </section>
 
-        <!-- Lokasi -->
+        <!-- LIGHTBOX -->
 
-        <section id="location" class="section">
+        <div id="lightbox">
 
-            <h2>Lokasi Acara</h2>
+            <span id="closeLightbox">✕</span>
 
-            <div class="map-container">
+            <div class="lightbox-content">
 
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.4399146792116!2d111.65163067416233!3d-7.526902192486183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e79c70023e80739%3A0xf92ce9f6a82d95b6!2sAMANDA%20fried%20chicken%20(%20AYAM%20GEPREK%20)!5e0!3m2!1sid!2sid!4v1783053001777!5m2!1sid!2sid"
-                    width="600"
-                    height="450"
-                    style="border:0;"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <button id="prevImage">❮</button>
+
+                <img id="lightboxImage" src="" alt="Gallery">
+
+                <button id="nextImage">❯</button>
 
             </div>
 
-            <div class="card">
+        </div>
 
-                <h3>Gedung Pernikahan</h3>
+        <!-- LOKASI -->
 
-                <p>
+        <section id="location">
 
-                    Jl. Contoh No.123<br>
+            <h2>Lokasi</h2>
 
-                    Kecamatan ....<br>
+            <p>
 
-                    Kabupaten ....
+                Ds. Kedungrejo
 
-                </p>
+                Kecamatan Pilangkenceng
 
-                <a
-                    class="button"
-                    target="_blank"
+                Kabupaten Madiun
 
-                    href="https://maps.app.goo.gl/DH7j7NYbdGksbdx69">
-
-                    📍 Buka Google Maps
-
-                </a>
-
-            </div>
+            </p>
 
         </section>
 
-        <!-- Wedding Gift -->
+        <!-- GIFT -->
 
-        <section id="gift" class="section gift">
+        <section id="gift">
 
             <h2>Wedding Gift</h2>
 
-            <p>
-                Doa restu Anda merupakan hadiah terindah bagi kami.
-                Namun apabila ingin memberikan tanda kasih,
-                dapat melalui rekening berikut.
-            </p>
+            <div class="gift-card">
 
-            <div class="gift-container">
+                <h3>Bank BCA</h3>
 
-                <!-- BCA -->
+                <p id="rekening">
+                    1234567890
+                </p>
 
-                <div class="gift-card">
+                <button class="main-button"
+                    id="copyButton"
+                    data-rekening="1234567890">
 
-                    <img src="assets/images/logo-bca.png" alt="BCA">
+                    Salin Nomor Rekening
 
-                    <h3>Bank BCA</h3>
-
-                    <p id="rekening1">
-                        1234567890
-                    </p>
-
-                    <span>
-                        a.n Alif Pratama
-                    </span>
-
-                    <button
-                        class="copyBtn"
-                        data-copy="1234567890">
-
-                        Salin Nomor Rekening
-
-                    </button>
-
-                </div>
-
-                <!-- Mandiri -->
-
-                <div class="gift-card">
-
-                    <img src="assets/images/mandiri.png" alt="Mandiri">
-
-                    <h3>Bank Mandiri</h3>
-
-                    <p id="rekening2">
-                        9876543210
-                    </p>
-
-                    <span>
-                        a.n Dwi Lestari
-                    </span>
-
-                    <button
-                        class="copyBtn"
-                        data-copy="9876543210">
-
-                        Salin Nomor Rekening
-
-                    </button>
-
-                </div>
+                </button>
 
             </div>
 
@@ -393,101 +242,93 @@
 
         <!-- RSVP -->
 
-        <section id="rsvp" class="section">
+        <section id="rsvp">
 
-            <h2>Konfirmasi Kehadiran</h2>
-
-            <p>
-                Mohon konfirmasi kehadiran serta berikan doa terbaik
-                untuk kedua mempelai.
-            </p>
+            <h2>RSVP</h2>
 
             <form id="rsvpForm">
 
                 <input
+
                     type="text"
-                    id="nama"
-                    placeholder="Nama Lengkap"
+
+                    name="nama"
+
+                    placeholder="Nama"
+
                     required>
 
-                <div class="radio-group">
+                <br><br>
 
-                    <label>
+                <select name="status">
 
-                        <input
-                            type="radio"
-                            name="status"
-                            value="Hadir"
-                            checked>
+                    <option value="Hadir">Hadir</option>
 
-                        Hadir
+                    <option value="Tidak Hadir">Tidak Hadir</option>
 
-                    </label>
+                </select>
 
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="status"
-                            value="Tidak Hadir">
-
-                        Tidak Hadir
-
-                    </label>
-
-                </div>
+                <br><br>
 
                 <input
                     type="number"
-                    id="jumlah"
-                    min="1"
+                    name="jumlah"
                     value="1"
-                    placeholder="Jumlah Tamu">
+                    min="1">
+
+                <br><br>
 
                 <textarea
+                    name="pesan"
+                    placeholder="Ucapan"></textarea>
 
-                    id="ucapan"
+                <br><br>
 
-                    rows="5"
+                <button class="main-button" type="submit">
 
-                    placeholder="Tuliskan doa dan ucapan..."
-
-                    required></textarea>
-
-                <button type="submit">
-
-                    Kirim Ucapan
+                    Kirim
 
                 </button>
 
             </form>
 
-            <div class="ucapan-container">
-
-                <h3>Ucapan & Doa</h3>
-
-                <div id="listUcapan"></div>
-
-            </div>
-
         </section>
 
-        <!-- Penutup -->
+        <!-- UCAPAN -->
 
-        <section class="section">
+        <?php
 
-            <h2>
-                Terima Kasih
-            </h2>
+        include "config/koneksi.php";
 
-            <p>
-                Merupakan suatu kehormatan bagi kami
-                atas doa dan kehadiran Anda.
-            </p>
+        $data = mysqli_query($conn, "
+            SELECT *
+            FROM rsvp
+            ORDER BY created_at DESC
+            ");
 
-            <h3>
-                Alif & Dwi
-            </h3>
+        ?>
+
+        <section id="wishes">
+
+            <h2>Ucapan & Doa</h2>
+
+            <div id="wishContainer">
+
+                <?php while ($row = mysqli_fetch_assoc($data)) { ?>
+
+                    <div class="wish-card">
+
+                        <h4><?= htmlspecialchars($row['nama']) ?></h4>
+
+                        <p><?= htmlspecialchars($row['pesan']) ?></p>
+
+                        <small><?= htmlspecialchars($row['status']) ?></small>
+
+                    </div>
+
+                <?php } ?>
+
+            </div>
 
         </section>
 
@@ -495,67 +336,13 @@
 
     <!-- MUSIC -->
 
-    <audio id="music" preload="auto" loop>
+    <audio id="music" loop>
 
-        <source
-            src="assets/music/wedding.mp3"
-            type="audio/mp3">
+        <source src="assets/music/wedding.mp3" type="audio/mp3">
 
     </audio>
 
-    <!-- Javascript -->
-
-    <script src="js/script.js"></script>
-
-    <!-- ===========================
-     Floating Navigation
-=========================== -->
-
-    <nav class="bottom-nav" id="bottomNav">
-
-        <a href="#home">
-            <i class="fa-solid fa-house"></i>
-        </a>
-
-        <a href="#couple">
-            <i class="fa-solid fa-heart"></i>
-        </a>
-
-        <a href="#gallery">
-            <i class="fa-solid fa-camera"></i>
-        </a>
-
-        <a href="#location">
-            <i class="fa-solid fa-location-dot"></i>
-        </a>
-
-        <a href="#gift">
-            <i class="fa-solid fa-gift"></i>
-        </a>
-
-    </nav>
-
-    <!-- =======================
-     LIGHTBOX
-======================= -->
-
-    <div class="lightbox" id="lightbox">
-
-        <span class="close-lightbox" id="closeLightbox">
-            &times;
-        </span>
-
-        <button class="prev" id="prevImage">
-            ❮
-        </button>
-
-        <img id="lightboxImage">
-
-        <button class="next" id="nextImage">
-            ❯
-        </button>
-
-    </div>
+    <script src="assets/js/script.js"></script>
 
 </body>
 
