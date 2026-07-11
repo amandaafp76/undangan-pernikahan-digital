@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const cover = document.getElementById("cover");
     const content = document.getElementById("mainContent");
     const music = document.getElementById("music");
+    const musicButton = document.getElementById("musicButton");
 
     // Tombol buka undangan
     if (button) {
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             cover.style.display = "none";
             content.style.display = "block";
+            document.querySelector('#bottomNav a[href="#hero"]').classList.add("active");
             document.body.style.overflow = "auto";
 
             music.play();
@@ -30,6 +32,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const weddingDate = new Date("November 19, 2026 08:00:00").getTime();
 
+    function updateCountdown(id, value){
+
+    const element = document.getElementById(id);
+
+    if(element.innerHTML != value){
+
+        element.style.transform = "scale(1.2)";
+
+        element.innerHTML = value;
+
+        setTimeout(function(){
+
+            element.style.transform = "scale(1)";
+
+        },200);
+
+    }
+
+}
+
     setInterval(function () {
 
         const now = new Date().getTime();
@@ -40,10 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("days").innerHTML = days;
-        document.getElementById("hours").innerHTML = hours;
-        document.getElementById("minutes").innerHTML = minutes;
-        document.getElementById("seconds").innerHTML = seconds;
+        updateCountdown("days", days);
+        updateCountdown("hours", hours);
+        updateCountdown("minutes", minutes);
+        updateCountdown("seconds", seconds);
 
     }, 1000);
 
@@ -268,6 +290,98 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     }
+
+    // ==========================
+    // SCROLL ANIMATION
+    // ==========================
+
+    const fadeSections = document.querySelectorAll(".fade-section");
+
+    function revealSection(){
+
+        fadeSections.forEach(section => {
+
+            const top = section.getBoundingClientRect().top;
+
+            const windowHeight = window.innerHeight;
+
+            if(top < windowHeight - 100){
+
+                section.classList.add("show");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", revealSection);
+
+    revealSection();
+
+    // ==========================
+    // ACTIVE MENU
+    // ==========================
+
+    const navLinks = document.querySelectorAll("#bottomNav a");
+
+    const sections = document.querySelectorAll("main section");
+
+    window.addEventListener("scroll", function(){
+
+        let current = "";
+
+        sections.forEach(section => {
+
+            const sectionTop = section.offsetTop - 150;
+
+            if(window.scrollY >= sectionTop){
+
+                current = section.getAttribute("id");
+
+            }
+
+        });
+
+        navLinks.forEach(link=>{
+
+            link.classList.remove("active");
+
+            if(link.getAttribute("href")==="#" + current){
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+    });
+
+    // ==========================
+    // MUSIC BUTTON
+    // ==========================
+
+    let musicPlaying = true;
+
+    musicButton.addEventListener("click", function(){
+
+        if(musicPlaying){
+
+            music.pause();
+
+            musicButton.innerHTML = "🔇";
+
+        }else{
+
+            music.play();
+
+            musicButton.innerHTML = "🎵";
+
+        }
+
+        musicPlaying = !musicPlaying;
+
+    });
 
 });
 

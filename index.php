@@ -1,3 +1,35 @@
+<?php
+
+include "config/koneksi.php";
+
+// Ambil data setting
+$setting = mysqli_fetch_assoc(
+    mysqli_query($conn, "SELECT * FROM setting LIMIT 1")
+);
+
+// Ambil data tamu jika ada kode
+$tamu = null;
+
+if (isset($_GET['to'])) {
+
+    $kode = mysqli_real_escape_string($conn, $_GET['to']);
+
+    $result = mysqli_query($conn, "
+        SELECT *
+        FROM tamu
+        WHERE kode='$kode'
+        LIMIT 1
+    ");
+
+    if (mysqli_num_rows($result) > 0) {
+
+        $tamu = mysqli_fetch_assoc($result);
+    }
+}
+
+?>
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -20,19 +52,49 @@
 
     <section id="cover">
 
-        <img src="assets/images/logo-jawa.png" class="logo">
+        <div class="cover-overlay"></div>
 
-        <h4>The Wedding Of</h4>
+        <div class="cover-content">
 
-        <h1>Alif & Dwi</h1>
+            <img src="assets/images/logo-jawa.png" class="logo">
 
-        <p>19 November 2026</p>
+            <h4>The Wedding Of</h4>
 
-        <button class="main-button" id="openInvitation">
+            <h1>
+                <?= htmlspecialchars($setting['nama_pria']) ?>
+                &
+                <?= htmlspecialchars($setting['nama_wanita']) ?>
+            </h1>
 
-            Buka Undangan
+            <p>
+                <?= date('d F Y', strtotime($setting['tanggal_akad'])) ?>
+            </p>
 
-        </button>
+            <div class="guest-name">
+
+                <small>Kepada Yth.</small>
+
+                <h3>
+
+                    <?php
+                    if ($tamu) {
+                        echo htmlspecialchars($tamu['nama']);
+                    } else {
+                        echo "Bapak/Ibu/Saudara/i";
+                    }
+                    ?>
+
+                </h3>
+
+            </div>
+
+            <button class="main-button" id="openInvitation">
+
+                Buka Undangan
+
+            </button>
+
+        </div>
 
     </section>
 
@@ -44,15 +106,29 @@
 
         <section id="hero">
 
-            <h1>Alif & Dwi</h1>
+            <div class="hero-content">
 
-            <p>19 November 2026</p>
+                <h4>The Wedding Of</h4>
+
+                <h1>
+                    <?= htmlspecialchars($setting['nama_pria']) ?>
+                    <br>
+                    &
+                    <br>
+                    <?= htmlspecialchars($setting['nama_wanita']) ?>
+                </h1>
+
+                <p>
+                    <?= date('d F Y', strtotime($setting['tanggal_akad'])) ?>
+                </p>
+
+            </div>
 
         </section>
 
         <!-- SALAM -->
 
-        <section id="salam">
+        <section id="salam" class="fade-section">
 
             <h2>Assalamu'alaikum Wr. Wb.</h2>
 
@@ -70,7 +146,7 @@
 
         <!-- AYAT -->
 
-        <section id="ayat">
+        <section id="ayat" class="fade-section">
 
             <h2>QS. Ar-Rum : 21</h2>
 
@@ -86,48 +162,119 @@
 
         <!-- MEMPELAI -->
 
-        <section id="couple">
+        <section id="couple" class="fade-section">
 
             <h2>Mempelai</h2>
 
-            <h3>M. Alif Fauzi</h3>
+            <div class="couple-wrapper">
 
-            <p>Putra dari Bapak ... & Ibu ...</p>
+                <!-- Groom -->
 
-            <br>
+                <div class="couple-card">
 
-            <h3>Dwi</h3>
+                    <img
+                        src="assets/images/pengantin-pria.png"
+                        alt="Alif">
 
-            <p>Putri dari Bapak ... & Ibu ...</p>
+                    <h3><?= htmlspecialchars($setting['nama_pria']) ?></h3>
+
+                    <p>Putra Pertama dari</p>
+
+                    <strong>
+                        <?= htmlspecialchars($setting['ayah_pria']) ?>
+                        &
+                        <?= htmlspecialchars($setting['ibu_pria']) ?>
+                    </strong>
+
+                    <a href="https://www.instagram.com/mhmdalif_fauzi/?utm_source=ig_web_button_share_sheet" class="instagram">
+
+                        📷 @alif
+
+                    </a>
+
+                </div>
+
+                <div class="love-icon">
+
+                    ❤
+
+                </div>
+
+                <!-- Bride -->
+
+                <div class="couple-card">
+
+                    <img
+                        src="assets/images/pengantin-wanita.jpg"
+                        alt="Dwi">
+
+                    <h3><?= htmlspecialchars($setting['nama_wanita']) ?></h3>
+
+                    <p>Putri Pertama dari</p>
+
+                    <strong>
+                        <?= htmlspecialchars($setting['ayah_wanita']) ?>
+                        &
+                        <?= htmlspecialchars($setting['ibu_wanita']) ?>
+                    </strong>
+
+                    <a href="https://www.instagram.com/_dwikurnia06?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="instagram">
+
+                        📷 @dwi
+
+                    </a>
+
+                </div>
+
+            </div>
 
         </section>
 
         <!-- COUNTDOWN -->
 
-        <section id="countdown">
+        <section id="countdown" class="fade-section">
 
             <h2>Menuju Hari Bahagia</h2>
 
+            <p class="countdown-text">
+
+                Kami menantikan kehadiran Anda
+                pada hari yang istimewa ini.
+
+            </p>
+
             <div class="countdown-box">
 
-                <div>
+                <div class="count-item">
+
                     <span id="days">0</span>
-                    <p>Hari</p>
+
+                    <small>Hari</small>
+
                 </div>
 
-                <div>
+                <div class="count-item">
+
                     <span id="hours">0</span>
-                    <p>Jam</p>
+
+                    <small>Jam</small>
+
                 </div>
 
-                <div>
+                <div class="count-item">
+
                     <span id="minutes">0</span>
-                    <p>Menit</p>
+
+                    <small>Menit</small>
+
                 </div>
 
-                <div>
+                <div class="count-item">
+
                     <span id="seconds">0</span>
-                    <p>Detik</p>
+
+                    <small>Detik</small>
+
                 </div>
 
             </div>
@@ -140,39 +287,110 @@
 
             <h2>Detail Acara</h2>
 
-            <p>Akad Nikah</p>
+            <div class="event-wrapper">
 
-            <p>19 November 2026</p>
+                <!-- Akad -->
 
-            <p>08.00 WIB</p>
+                <div class="event-card">
 
-            <br>
+                    <div class="event-icon">
+                        📿
+                    </div>
 
-            <p>Resepsi</p>
+                    <h3>Akad Nikah</h3>
 
-            <p>11.00 WIB</p>
+                    <p>
+                        📅
+                        <?= date('d F Y', strtotime($setting['tanggal_akad'])) ?>
+                    </p>
+
+                    <p>
+                        🕗
+                        <?= date('H.i', strtotime($setting['jam_akad'])) ?> WIB
+                    </p>
+
+                    <p>
+                        📍
+                        <?= nl2br(htmlspecialchars($setting['alamat'])) ?>
+                    </p>
+
+                    <a
+                        href="<?= htmlspecialchars($setting['google_maps']) ?>"
+                        target="_blank"
+                        class="event-button">
+
+                        Lihat Lokasi
+
+                    </a>
+
+                </div>
+
+                <!-- Resepsi -->
+
+                <div class="event-card" class="fade-section">
+
+                    <div class="event-icon">
+                        🎉
+                    </div>
+
+                    <h3>Resepsi</h3>
+
+                    <p>
+                        📅
+                        <?= date('d F Y', strtotime($setting['tanggal_resepsi'])) ?>
+                    </p>
+
+                    <p>
+                        🕚
+                        <?= date('H.i', strtotime($setting['jam_resepsi'])) ?> WIB
+                    </p>
+
+                    <p>
+                        📍
+                        <?= nl2br(htmlspecialchars($setting['alamat'])) ?>
+                    </p>
+
+                    <a
+                        href="<?= htmlspecialchars($setting['google_maps']) ?>"
+                        target="_blank"
+                        class="event-button">
+
+                        Lihat Lokasi
+
+                    </a>
+
+                </div>
+
+            </div>
 
         </section>
 
         <!-- GALERI -->
 
-        <section id="gallery">
+        <section id="gallery" class="fade-section">
 
             <h2>Gallery</h2>
 
             <div class="gallery-wrapper">
 
-                <img
-                    src="assets/images/gallery-1.jpg"
-                    class="gallery-item">
+                <?php
 
-                <img
-                    src="assets/images/gallery-2.jpg"
-                    class="gallery-item">
+                $gallery = mysqli_query($conn, "
+            SELECT *
+            FROM gallery
+            ORDER BY urutan ASC
+        ");
 
-                <img
-                    src="assets/images/gallery-3.jpg"
-                    class="gallery-item">
+                while ($g = mysqli_fetch_assoc($gallery)) {
+
+                ?>
+
+                    <img
+                        src="uploads/gallery/<?= htmlspecialchars($g['foto']) ?>"
+                        class="gallery-item"
+                        alt="Gallery">
+
+                <?php } ?>
 
             </div>
 
@@ -198,25 +416,36 @@
 
         <!-- LOKASI -->
 
-        <section id="location">
+        <section id="location" class="fade-section">
 
-            <h2>Lokasi</h2>
+            <h2>Lokasi Acara</h2>
 
             <p>
 
-                Ds. Kedungrejo
-
-                Kecamatan Pilangkenceng
-
-                Kabupaten Madiun
+                <?= nl2br(htmlspecialchars($setting['alamat'])) ?>
 
             </p>
+
+            <div class="map-box">
+
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3955.439914610673!2d111.6542056!3d-7.5269022!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e79c70023e80739%3A0xf92ce9f6a82d95b6!2sAMANDA%20fried%20chicken%20(%20AYAM%20GEPREK%20)!5e0!3m2!1sid!2sid!4v1783780199759!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            </div>
+
+            <a
+                href="https://maps.app.goo.gl/UKfCz4Gy1TGDdfUG9"
+                target="_blank"
+                class="map-button">
+
+                📍 Buka Google Maps
+
+            </a>
 
         </section>
 
         <!-- GIFT -->
 
-        <section id="gift">
+        <section id="gift" class="fade-section">
 
             <h2>Wedding Gift</h2>
 
@@ -242,7 +471,7 @@
 
         <!-- RSVP -->
 
-        <section id="rsvp">
+        <section id="rsvp" class="fade-section">
 
             <h2>RSVP</h2>
 
@@ -308,7 +537,7 @@
 
         ?>
 
-        <section id="wishes">
+        <section id="wishes" class="fade-section">
 
             <h2>Ucapan & Doa</h2>
 
@@ -332,17 +561,66 @@
 
         </section>
 
+        <!-- ===========================
+        BOTTOM NAVIGATION
+        =========================== -->
+
+        <nav id="bottomNav">
+
+            <a href="#hero">
+                <span>🏠</span>
+                <small>Home</small>
+            </a>
+
+            <a href="#couple">
+                <span>❤️</span>
+                <small>Mempelai</small>
+            </a>
+
+            <a href="#event">
+                <span>📅</span>
+                <small>Acara</small>
+            </a>
+
+            <a href="#gallery">
+                <span>🖼️</span>
+                <small>Galeri</small>
+            </a>
+
+            <a href="#location">
+                <span>📍</span>
+                <small>Lokasi</small>
+            </a>
+
+            <a href="#gift">
+                <span>🎁</span>
+                <small>Gift</small>
+            </a>
+
+            <a href="#rsvp">
+                <span>💌</span>
+                <small>RSVP</small>
+            </a>
+
+        </nav>
+
+        <!-- MUSIC -->
+
+        <audio id="music" loop>
+
+            <source src="assets/music/wedding.mp3" type="audio/mp3">
+
+        </audio>
+
+        <div id="musicButton">
+
+            🎵
+
+        </div>
+
+        <script src="assets/js/script.js"></script>
+
     </main>
-
-    <!-- MUSIC -->
-
-    <audio id="music" loop>
-
-        <source src="assets/music/wedding.mp3" type="audio/mp3">
-
-    </audio>
-
-    <script src="assets/js/script.js"></script>
 
 </body>
 
