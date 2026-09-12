@@ -211,6 +211,36 @@ $data = mysqli_query($conn, $sql);
             color: white !important;
 
         }
+
+        .btn-edit,
+        .btn-hapus {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 0 5px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+        }
+
+        .btn-hapus {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-hapus:hover {
+            background: #a71d2a;
+        }
     </style>
 
 </head>
@@ -290,6 +320,8 @@ $data = mysqli_query($conn, $sql);
 
                 <th>Tanggal</th>
 
+                <th>Aksi</th>
+
             </tr>
 
             <?php
@@ -325,6 +357,14 @@ $data = mysqli_query($conn, $sql);
                     <td><?= htmlspecialchars($row['pesan']) ?></td>
 
                     <td><?= date("d M Y H:i", strtotime($row['created_at'])) ?></td>
+
+                    <td>
+                        <!-- Tombol Edit -->
+                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn-edit">✏️ Edit</a>
+
+                        <!-- Tombol Hapus dengan Konfirmasi -->
+                        <a href="hapus.php?id=<?= $row['id'] ?>" class="btn-hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">🗑️ Hapus</a>
+                    </td>
 
                 </tr>
 

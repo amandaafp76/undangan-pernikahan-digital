@@ -40,6 +40,9 @@ $totalRSVP = mysqli_fetch_assoc(
 
     <title>Dashboard Admin</title>
 
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <style>
         * {
             margin: 0;
@@ -50,19 +53,25 @@ $totalRSVP = mysqli_fetch_assoc(
 
         body {
 
-            background: #F5F5F5;
+            margin: 0;
+
+            background: #F8F1EB;
+
+            font-family: 'Poppins', sans-serif;
 
         }
 
-        /* HEADER */
+        /* ===========================
+HEADER
+=========================== */
 
         header {
 
-            background: #810B38;
+            background: linear-gradient(135deg, #810B38, #B51F59);
 
             color: white;
 
-            padding: 20px 40px;
+            padding: 25px 40px;
 
             display: flex;
 
@@ -70,11 +79,61 @@ $totalRSVP = mysqli_fetch_assoc(
 
             align-items: center;
 
+            flex-wrap: wrap;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+
         }
 
-        header h2 {
+        .header-left h2 {
 
-            font-size: 24px;
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+            font-weight: 600;
+
+        }
+
+        .header-left h2 i {
+
+            margin-right: 10px;
+
+            color: #FFD166;
+
+        }
+
+        .header-left p {
+
+            opacity: .9;
+
+            font-size: 15px;
+
+        }
+
+        .header-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+        }
+
+        #clock {
+
+            background: rgba(255, 255, 255, .18);
+
+            padding: 12px 18px;
+
+            border-radius: 15px;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            backdrop-filter: blur(10px);
 
         }
 
@@ -82,13 +141,31 @@ $totalRSVP = mysqli_fetch_assoc(
 
             text-decoration: none;
 
-            color: white;
+            background: white;
 
-            background: #A51C50;
+            color: #810B38;
 
-            padding: 10px 20px;
+            padding: 12px 24px;
 
             border-radius: 30px;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+        .logout:hover {
+
+            background: #FFE8F1;
+
+            transform: translateY(-3px);
+
+        }
+
+        .logout i {
+
+            margin-right: 8px;
 
         }
 
@@ -100,19 +177,41 @@ $totalRSVP = mysqli_fetch_assoc(
 
         }
 
-        /* ==========================
+        /* ===========================
 STATISTIK
-========================== */
+=========================== */
+
+        .dashboard-title {
+
+            margin-top: 10px;
+            margin-bottom: 35px;
+
+        }
+
+        .dashboard-title h1 {
+
+            font-size: 34px;
+            color: #810B38;
+            margin-bottom: 10px;
+
+        }
+
+        .dashboard-title p {
+
+            color: #777;
+            font-size: 16px;
+
+        }
 
         .stats-wrapper {
 
             display: grid;
 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 
             gap: 25px;
 
-            margin: 35px 0;
+            margin-bottom: 45px;
 
         }
 
@@ -120,43 +219,61 @@ STATISTIK
 
             background: white;
 
-            border-radius: 20px;
+            border-radius: 24px;
 
             padding: 30px;
 
-            text-align: center;
+            display: flex;
 
-            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            align-items: center;
 
-            transition: .3s;
+            justify-content: space-between;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+
+            transition: .35s;
+
+            overflow: hidden;
+
+            position: relative;
+
+        }
+
+        .stat-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 6px;
+            height: 100%;
+
+            background: #810B38;
 
         }
 
         .stat-card:hover {
 
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+
+            box-shadow: 0 20px 40px rgba(129, 11, 56, .18);
 
         }
 
-        .stat-icon {
+        .stat-left h2 {
 
-            font-size: 45px;
-
-            margin-bottom: 15px;
-
-        }
-
-        .stat-card h2 {
-
-            font-size: 40px;
+            font-size: 42px;
 
             color: #810B38;
 
-            margin-bottom: 10px;
+            margin-bottom: 8px;
 
         }
 
-        .stat-card p {
+        .stat-left p {
 
             color: #666;
 
@@ -164,17 +281,73 @@ STATISTIK
 
         }
 
-        /* CARD */
+        .stat-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 30px;
+
+            color: white;
+
+        }
+
+        .icon-tamu {
+
+            background: #810B38;
+
+        }
+
+        .icon-hadir {
+
+            background: #2E7D32;
+
+        }
+
+        .icon-tidak {
+
+            background: #D32F2F;
+
+        }
+
+        .icon-rsvp {
+
+            background: #E67E22;
+
+        }
+
+        /* ===========================
+MENU DASHBOARD
+=========================== */
+
+        .menu-title {
+
+            font-size: 28px;
+
+            color: #810B38;
+
+            margin-bottom: 25px;
+
+            font-weight: 600;
+
+        }
 
         .card-wrapper {
 
             display: grid;
 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 
             gap: 25px;
-
-            margin-top: 30px;
 
         }
 
@@ -182,37 +355,103 @@ STATISTIK
 
             background: white;
 
-            border-radius: 20px;
+            border-radius: 24px;
 
             padding: 30px;
 
-            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            text-decoration: none;
 
-            transition: .3s;
+            color: #333;
 
-            text-align: center;
+            position: relative;
+
+            overflow: hidden;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+
+            transition: .35s;
 
         }
 
         .card:hover {
 
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+
+            box-shadow: 0 20px 45px rgba(129, 11, 56, .18);
 
         }
 
-        .icon {
+        .card::before {
 
-            font-size: 50px;
+            content: "";
 
-            margin-bottom: 20px;
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 5px;
+
+            background: #810B38;
+
+        }
+
+        .card-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 28px;
+
+            color: white;
+
+            margin-bottom: 25px;
+
+        }
+
+        .bg-maroon {
+
+            background: #810B38;
+
+        }
+
+        .bg-green {
+
+            background: #2E7D32;
+
+        }
+
+        .bg-orange {
+
+            background: #E67E22;
+
+        }
+
+        .bg-blue {
+
+            background: #1565C0;
 
         }
 
         .card h3 {
 
-            margin-bottom: 15px;
-
             color: #810B38;
+
+            font-size: 23px;
+
+            margin-bottom: 12px;
 
         }
 
@@ -220,13 +459,45 @@ STATISTIK
 
             color: #666;
 
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+
         }
 
-        .card {
+        .card-arrow {
 
-            text-decoration: none;
+            position: absolute;
 
-            color: black;
+            right: 25px;
+
+            bottom: 25px;
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            background: #F7EFE8;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: #810B38;
+
+            transition: .3s;
+
+        }
+
+        .card:hover .card-arrow {
+
+            background: #810B38;
+
+            color: white;
 
         }
     </style>
@@ -237,113 +508,258 @@ STATISTIK
 
     <header>
 
-        <h2>Dashboard Admin</h2>
+        <div class="header-left">
 
-        <a href="logout.php" class="logout">
+            <h2>
+                <i class="fa-solid fa-heart"></i>
+                Wedding Invitation Admin
+            </h2>
 
-            Logout
+            <p>
+                Selamat datang di halaman administrator.
+                Kelola seluruh data undangan dengan mudah.
+            </p>
 
-        </a>
+        </div>
+
+        <div class="header-right">
+
+            <div id="clock"></div>
+
+            <a href="logout.php" class="logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+
+            </a>
+
+        </div>
 
     </header>
 
     <div class="container">
 
-        <h1>Selamat Datang 👋</h1>
+        <div class="dashboard-title">
 
-        <p>
-            Silakan pilih menu yang ingin dikelola.
-        </p>
+            <h1>
+                Selamat Datang 👋
+            </h1>
+
+            <p>
+
+                Kelola seluruh data undangan digital melalui dashboard ini.
+
+            </p>
+
+        </div>
 
         <div class="stats-wrapper">
 
             <div class="stat-card">
 
-                <div class="stat-icon">👥</div>
+                <div class="stat-left">
 
-                <h2><?= $totalTamu ?></h2>
+                    <h2><?= $totalTamu ?></h2>
 
-                <p>Total Tamu</p>
+                    <p>Total Tamu</p>
 
-            </div>
+                </div>
 
-            <div class="stat-card">
+                <div class="stat-icon icon-tamu">
 
-                <div class="stat-icon">✅</div>
+                    <i class="fa-solid fa-users"></i>
 
-                <h2><?= $totalHadir ?></h2>
-
-                <p>Hadir</p>
+                </div>
 
             </div>
 
             <div class="stat-card">
 
-                <div class="stat-icon">❌</div>
+                <div class="stat-left">
 
-                <h2><?= $totalTidakHadir ?></h2>
+                    <h2><?= $totalHadir ?></h2>
 
-                <p>Tidak Hadir</p>
+                    <p>Tamu Hadir</p>
+
+                </div>
+
+                <div class="stat-icon icon-hadir">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
 
             </div>
 
             <div class="stat-card">
 
-                <div class="stat-icon">💌</div>
+                <div class="stat-left">
 
-                <h2><?= $totalRSVP ?></h2>
+                    <h2><?= $totalTidakHadir ?></h2>
 
-                <p>Total RSVP</p>
+                    <p>Tidak Hadir</p>
+
+                </div>
+
+                <div class="stat-icon icon-tidak">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-left">
+
+                    <h2><?= $totalRSVP ?></h2>
+
+                    <p>Total RSVP</p>
+
+                </div>
+
+                <div class="stat-icon icon-rsvp">
+
+                    <i class="fa-solid fa-envelope-open-text"></i>
+
+                </div>
 
             </div>
 
         </div>
+
+        <h2 class="menu-title">
+
+            Menu Administrator
+
+        </h2>
 
         <div class="card-wrapper">
 
             <a href="tamu/index.php" class="card">
 
-                <div class="icon">👥</div>
+                <div class="card-icon bg-maroon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
 
                 <h3>Data Tamu</h3>
 
-                <p>Kelola daftar tamu undangan.</p>
+                <p>
+
+                    Kelola daftar tamu undangan beserta kode undangan digital.
+
+                </p>
+
+                <div class="card-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
 
             </a>
 
             <a href="rsvp/index.php" class="card">
 
-                <div class="icon">💌</div>
+                <div class="card-icon bg-green">
+
+                    <i class="fa-solid fa-envelope-open-text"></i>
+
+                </div>
 
                 <h3>RSVP</h3>
 
-                <p>Lihat daftar konfirmasi kehadiran.</p>
+                <p>
+
+                    Lihat seluruh konfirmasi kehadiran dan ucapan tamu.
+
+                </p>
+
+                <div class="card-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
 
             </a>
 
             <a href="setting/index.php" class="card">
 
-                <div class="icon">⚙️</div>
+                <div class="card-icon bg-orange">
 
-                <h3>Setting</h3>
+                    <i class="fa-solid fa-gear"></i>
 
-                <p>Kelola informasi website undangan.</p>
+                </div>
+
+                <h3>Setting Website</h3>
+
+                <p>
+
+                    Atur nama mempelai, jadwal acara, lokasi, dan informasi website.
+
+                </p>
+
+                <div class="card-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
 
             </a>
 
             <a href="gallery/index.php" class="card">
 
-                <div class="icon">🖼️</div>
+                <div class="card-icon bg-blue">
+
+                    <i class="fa-solid fa-images"></i>
+
+                </div>
 
                 <h3>Gallery</h3>
 
-                <p>Kelola foto gallery website.</p>
+                <p>
+
+                    Kelola seluruh foto galeri yang akan tampil pada website undangan.
+
+                </p>
+
+                <div class="card-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
 
             </a>
 
         </div>
 
-    </div>
+        <script>
+            function updateClock() {
+
+                const now = new Date();
+
+                const date = now.toLocaleDateString('id-ID', {
+
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+
+                });
+
+                const time = now.toLocaleTimeString('id-ID');
+
+                document.getElementById("clock").innerHTML =
+                    date + "<br>" + time;
+
+            }
+
+            setInterval(updateClock, 1000);
+
+            updateClock();
+        </script>
 
 </body>
 

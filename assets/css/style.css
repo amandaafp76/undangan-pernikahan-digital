@@ -9,12 +9,16 @@
 html{
 
     scroll-behavior:smooth;
+    overflow-x:hidden;
 
 }
 
 body{
 
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:'Poppins', sans-serif;
+
+    color:#3E2F2F;
+    overflow-x:hidden;
 
 }
 
@@ -28,8 +32,6 @@ body{
 
     height:100vh;
 
-    background:url("../images/cover.jpg") center center/cover no-repeat;
-
     display:flex;
 
     justify-content:center;
@@ -40,11 +42,26 @@ body{
 
 }
 
+/* ==========================
+   COVER BACKGROUND
+========================== */
+
+.cover-bg{
+
+    position:absolute;
+    inset:0;
+
+    background:url("../images/cover-desktop.jpg") center center/cover no-repeat;
+
+}
+
 .logo{
 
-    width:120px;
+    width:clamp(90px,10vw,150px);
 
-    margin-bottom:20px;
+    margin-bottom:25px;
+
+    transition:.4s;
 
 }
 
@@ -56,87 +73,375 @@ h1{
 
 .main-button{
 
-    margin-top:30px;
+    margin-top:35px;
 
-    width:220px;
+    width:min(100%,260px);
 
-    height:55px;
+    height:58px;
 
     border:none;
 
-    border-radius:30px;
+    border-radius:40px;
 
     background:#810B38;
 
-    color:white;
+    color:#FFFFFF;
+
+    font-size:17px;
+
+    font-weight:600;
 
     cursor:pointer;
 
-    box-shadow:0 8px 20px rgba(0,0,0,.2);
-
-    transition:.3s;
+    transition:.35s ease;
 
 }
 
 .main-button:hover{
 
-    transform:translateY(-4px);
+    transform:translateY(-5px);
+
+    background:#F1E2D1;
+
+    color:#810B38;
+
+    box-shadow:0 18px 35px rgba(129,11,56,.25);
+
+}
+
+.main-button:active{
+
+    transform:scale(.97);
 
 }
 
 .cover-overlay{
 
     position:absolute;
-
     inset:0;
 
-    background:rgba(0,0,0,.45);
+    display:block;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,255,255,.50) 0%,
+            rgba(255,255,255,.35) 45%,
+            rgba(255,255,255,.12) 100%
+        );
+
+    z-index:1;
+
+}
+
+/* =====================================
+   FLOWER COVER
+===================================== */
+
+.cover-flower{
+
+    position:absolute;
+
+    z-index:1;
+
+    pointer-events:none;
+
+}
+
+.cover-flower img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+/* bunga besar */
+.flower-1,
+.flower-2,
+.flower-3{
+
+    z-index:2;
+
+}
+
+/* bunga kecil */
+.flower-small-1,
+.flower-small-2{
+
+    z-index:1;
+    opacity:.82;
+
+}
+
+.flower-left{
+
+    left:-45px;
+
+}
+
+.flower-left.flower-1{
+
+    top:3%;
+
+    width:120px;
+
+}
+
+.flower-left.flower-2{
+
+    top:35%;
+
+    width:120px;
+
+}
+
+.flower-left.flower-3{
+
+    bottom:5%;
+
+    width:160px;
+
+}
+
+/* LEFT SMALL */
+.flower-left.flower-small-1{
+
+    top:20%;
+    left:-20px;
+    width:70px;
+
+}
+
+.flower-left.flower-small-2{
+
+    top:60%;
+    left:-15px;
+    width:75px;
+
+}
+
+.flower-right{
+
+    right:-45px;
+
+}
+
+.flower-right.flower-1{
+
+    top:5%;
+
+    width:120px;
+
+}
+
+.flower-right.flower-2{
+
+    top:35%;
+
+    width:120px;
+
+}
+
+.flower-right.flower-3{
+
+    bottom:5%;
+
+    width:160px;
+
+}
+
+/* RIGHT SMALL */
+
+.flower-right.flower-small-1{
+
+    top:22%;
+    right:-20px;
+    width:70px;
+
+}
+
+.flower-right.flower-small-2{
+
+    top:60%;
+    right:-15px;
+    width:75px;
+
+}
+
+.flower-small-1{
+
+    animation:flowerFloat 12s ease-in-out infinite;
+
+}
+
+.flower-small-2{
+
+    animation:flowerFloat 10s ease-in-out infinite reverse;
+
+}
+
+@keyframes flowerFloat{
+
+    0%{
+transform:translateX(0) translateY(0) rotate(0deg);
+}
+
+25%{
+transform:translateX(12px) translateY(-8px) rotate(2deg);
+}
+
+50%{
+transform:translateX(-8px) translateY(10px) rotate(-2deg);
+}
+
+75%{
+transform:translateX(10px) translateY(-6px) rotate(1deg);
+}
+
+100%{
+transform:translateX(0) translateY(0) rotate(0deg);
+}
+
+}
+
+.flower-left.flower-1{
+
+    animation:flowerFloat 8s ease-in-out infinite;
+
+}
+
+.flower-left.flower-2{
+
+    animation:flowerFloat 10s ease-in-out infinite;
+
+}
+
+.flower-left.flower-3{
+
+    animation:flowerFloat 9s ease-in-out infinite;
+
+}
+
+.flower-right.flower-1{
+
+    animation:flowerFloat 9s ease-in-out infinite reverse;
+
+}
+
+.flower-right.flower-2{
+
+    animation:flowerFloat 11s ease-in-out infinite;
+
+}
+
+.flower-right.flower-3{
+
+    animation:flowerFloat 8s ease-in-out infinite reverse;
 
 }
 
 .cover-content{
 
-    position:relative;
+    position: relative;
 
-    z-index:2;
+    z-index: 2;
 
-    text-align:center;
+    width: min(90%, 850px);
 
-    color:white;
+    margin: auto;
 
-    padding:20px;
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    color: #810B38;
+
+    padding: 40px;
+
+    animation: fadeUp 1.2s ease;
 
 }
 
 .cover-content h4{
 
-    letter-spacing:4px;
+    letter-spacing:clamp(3px,.5vw,7px);
 
-    margin-bottom:20px;
+    margin-bottom:22px;
 
-    font-size:20px;
+    font-size:clamp(14px,1.5vw,20px);
+
+    font-weight:500;
+
+    text-transform:uppercase;
+
+    opacity:.95;
 
 }
 
 .cover-content h1{
 
-    font-size:60px;
+    font-family:'Dancing Script', cursive;
+
+     font-size:clamp(3rem,7vw,5.5rem);
+
+    font-weight:400;
 
     line-height:1.2;
+
+    letter-spacing:2px;
 
 }
 
 .cover-content p{
 
-    margin-top:20px;
+    margin-top:18px;
 
-    font-size:20px;
+    font-size:clamp(16px,2vw,24px);
+
+    letter-spacing:2px;
+
+    opacity:.95;
 
 }
 
+.cover-content h3{
+
+    color:#810B38;
+
+}
+
+.cover-content small{
+
+    text-shadow:
+        1px 1px 5px rgba(255,255,255,.6);
+
+}
+
+
 .guest-name{
 
-    margin-top:45px;
+    margin-top:40px;
+
+    display:inline-block;
+
+    width:min(100%,420px);
+
+    padding:20px 28px;
+
+    border:1px solid rgba(255,255,255,.4);
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(12px);
 
 }
 
@@ -152,9 +457,9 @@ h1{
 
 .guest-name h3{
 
-    font-size:26px;
+    font-size:clamp(22px,2vw,32px);
 
-    font-weight:600;
+    line-height:1.4;
 
 }
 
@@ -166,23 +471,202 @@ ISI UNDANGAN
 
     display:none;
 
-    background:#F1E2D1;
+    background:#F7EFE8;
 
-    padding-bottom:100px;
+    padding-bottom:130px;
+
+}
+
+/* =====================================
+   OPENING VIDEO
+===================================== */
+
+#openingVideo{
+
+    position:relative;
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#F1E2D1;
+}
+
+/* =====================================
+   VIDEO FLOWER
+===================================== */
+
+.video-flower{
+
+    position:absolute;
+
+    pointer-events:none;
+
+    z-index:4;
+
+}
+
+.video-flower img{
+
+    width:100%;
+    display:block;
+
+}
+
+.video-fade{
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    height:220px;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(241,226,209,0),
+        rgba(241,226,209,.25),
+        rgba(241,226,209,.7),
+        #F1E2D1
+    );
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+/* Flower pada Opening Video */
+
+#openingVideo .cover-flower{
+
+    position:absolute;
+    pointer-events:none;
+    z-index:5;
+
+}
+
+#openingVideo .cover-flower img{
+
+    width:100%;
+    display:block;
+
+}
+
+#openingVideo video{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center center;
+
+}
+
+.scroll-indicator{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    bottom:50px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    color:#ffffff;
+
+    text-align:center;
+
+    z-index:10;
+
+    text-shadow:0 2px 10px rgba(0,0,0,.5);
+
+}
+
+.scroll-indicator span{
+
+    display:block;
+
+    width:100%;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    text-align:center;
+
+}
+
+.scroll-indicator i{
+
+    font-size:20px;
+
+    animation:scrollArrow 1.8s infinite;
+
+}
+
+@keyframes scrollArrow{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        transform:translateY(10px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.5;
+
+    }
 
 }
 
 section{
 
-    padding:80px 25px;
+    padding:90px 0;
 
-    border-bottom:1px solid #ddd;
+}
+
+.container{
+
+    width:min(1200px,100%);
+    margin:auto;
 
 }
 
 section h2{
 
     margin-bottom:20px;
+    font-size:clamp(2rem,4vw,2.8rem);
 
 }
 
@@ -215,16 +699,6 @@ LIGHTBOX
     align-items:center;
 
     z-index:9999;
-
-}
-
-#lightboxImage{
-
-    max-width:80vw;
-
-    max-height:80vh;
-
-    object-fit:contain;
 
 }
 
@@ -325,102 +799,395 @@ LIGHTBOX
 }
 
 /* ===========================
-GALLERY
+GALLERY FRAME (LOVE IN FRAMES)
 =========================== */
 
-#gallery{
-
-    text-align:center;
-
+#gallery {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #F7EFE8;
 }
 
-#gallery .gallery-wrapper{
-
-    display:flex;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    gap:20px;
-
-    margin-top:30px;
-
+/* Gambar Frame Galeri */
+.gallery-frame-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
 }
 
-
-.gallery-item{
-
-    width:250px !important;
-
-    height:320px !important;
-
-    object-fit:cover;
-
+.gallery-frame-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
-.gallery-item:hover{
+/* Konten Galeri */
+.gallery-content-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
 
-    transform:scale(1.05);
+/* Judul Galeri (Posisi di pita atas frame) */
+.gallery-title-v2 {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 10;
+}
 
+.gallery-title-v2 h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    font-weight: 400;
+    color: #810B38;
+    line-height: 1;
+}
+
+/* Foto Utama (Sedikit ke bawah & lebih lebar) */
+.gallery-main-photo {
+    position: absolute;
+    top: 24%; /* Turun sedikit dari 20% ke 25% */
+    left: 50%;
+    transform: translateX(-50%);
+    
+    width: 61%; /* Lebih lebar dari 55% menjadi 62% */
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    border-radius: 8px;
+    background: #eee;
+    z-index: 5; /* Foto di atas frame */
+}
+
+.gallery-main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Thumbnail (Posisi diturunkan sedikit & Scroll Horizontal) */
+.gallery-thumbnails {
+    position: absolute;
+    bottom: 24%; /* Turun dari 29% ke 24% */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: flex-start; /* Ubah dari center ke flex-start agar scroll normal */
+    gap: 6px;
+    width: 70%;
+    max-width: 100%; /* Batasi lebar maksimal agar tidak melebihi layar */
+    overflow-x: auto; /* Aktifkan scroll horizontal */
+    overflow-y: hidden;
+    padding-bottom: 5px; /* Beri ruang agar scrollbar tidak menutupi foto */
+    white-space: nowrap;
+    z-index: 5; /* Thumbnail di atas frame */
+    -webkit-overflow-scrolling: touch; /* Smooth scroll di HP */
+}
+
+/* Sembunyikan scrollbar agar terlihat rapi */
+.gallery-thumbnails::-webkit-scrollbar {
+    height: 0px; /* Atur tinggi scrollbar jadi 0 (atau 4px jika ingin terlihat tipis) */
+}
+
+.gallery-thumbnails::-webkit-scrollbar-thumb {
+    background: rgba(129, 11, 56, 0.3);
+    border-radius: 10px;
+}
+
+.thumb-item {
+    width: 27%; /* Diperbesar dari 20% */
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: .3s;
+}
+
+.thumb-item:hover {
+    transform: scale(1.05);
+}
+
+.thumb-item.active {
+    border-color: #810B38;
+}
+
+/* Navigasi (Kiri & Kanan) */
+.gallery-nav {
+    position: absolute;
+    top: 51%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 11%;
+    pointer-events: none; /* Area kosong tidak bisa diklik */
+    z-index: 10; /* Navigasi di atas foto */
+}
+
+.nav-btn {
+    pointer-events: auto; /* Hanya tombol yang bisa diklik */
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #810B38;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .gallery-title-v2 {
+        top: 6%;
+    }
+    .gallery-title-v2 h2 {
+        font-size: 36px;
+    }
+
+        .gallery-main-photo {
+        top: 27%; /* Turun sedikit di HP */
+        width: 49%; /* Lebih lebar di HP */
+    }
+
+    .gallery-nav {
+        top: 48%;
+        padding: 0 5%;
+    }
+    .nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+            .gallery-thumbnails {
+        bottom: 24%; /* Turun sedikit di HP */
+        gap: 4px;
+        width: 90%; /* Lebar lebih besar tapi tetap maksimal di layar */
+        overflow-x: auto;
+    }
+    .thumb-item {
+        width: 25%;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-title-v2 h2 {
+        font-size: 32px;
+    }
+        .gallery-main-photo {
+        top: 24%; /* Turun sedikit di layar sangat kecil */
+        width: 74%; /* Lebih lebar di layar sangat kecil */
+    }
+    .gallery-nav {
+        top: 40%;
+    }
+    .thumb-item {
+        width: 27%;
+    }
+            .gallery-thumbnails {
+        bottom: 24%; /* Turun sedikit di layar sangat kecil */
+        width: 90%; /* Lebar lebih besar tapi tetap maksimal di layar */
+        overflow-x: auto;
+    }
 }
 
 /* ===========================
-LOCATION
+LOKASI & GIFT (DALAM SATU FRAME)
 =========================== */
 
-#location{
-
-    text-align:center;
-
+#lokasi-gift {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #F7EFE8;
 }
 
-.map-box{
-
-    margin-top:30px;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-
+/* Gambar Frame */
+.frame-lokasi-gift-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
 }
 
-.map-box iframe{
-
-    width:100%;
-
-    height:350px;
-
-    border:none;
-
+.frame-lokasi-gift-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
-.map-button{
-
-    display:inline-block;
-
-    margin-top:25px;
-
-    padding:14px 28px;
-
-    background:#810B38;
-
-    color:white;
-
-    text-decoration:none;
-
-    border-radius:30px;
-
-    transition:.3s;
-
+/* Konten di atas frame */
+.konten-lokasi-gift {
+    position: absolute;
+    top: -110px; /* DINAİKKAN ke atas keluar dari frame */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 2;
+    padding: 20px;
 }
 
-.map-button:hover{
+/* Bagian Lokasi */
+.bagian-lokasi {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 60px;
+}
 
-    transform:translateY(-3px);
+.judul-lokasi {
+    font-family: 'Playfair Display', cursive;
+    font-size: 42px;
+    color: #810B38;
+    margin-bottom: 10px;
+}
 
+.alamat-lokasi {
+    font-size: 14px;
+    color: #810B38;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.map-box {
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.map-box iframe {
+    width: 80%;
+    height: 200px;
+    border-radius: 30px;
+    border: none;
+}
+
+.tombol-lokasi {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #810B38;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.tombol-lokasi:hover {
+    transform: translateY(-3px);
+    background: #a30e46;
+}
+
+/* Bagian Gift */
+.bagian-gift {
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+
+.judul-gift {
+    font-family: 'Playfair Display', cursive;
+    font-size: 42px;
+    color: #810B38;
+    margin-bottom: 20px;
+}
+
+/* Kartu Gift Ganda */
+.kartu-gift {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px; /* Jarak antar kartu */
+}
+
+.kartu-gift h3 {
+    font-size: 22px;
+    color: #810B38;
+    margin-bottom: 8px;
+}
+
+/* Tulisan Atas Nama */
+.kartu-gift .atas-nama {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+/* Nomor Rekening */
+.kartu-gift .nomor-rekening {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    color: #810B38;
+}
+
+.kartu-gift .main-button {
+    width: 90%;
+    max-width: 100px;
+    margin: 0 auto;
+    font-size: 15px;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .konten-lokasi-gift {
+        padding: 15px;
+    }
+    .judul-lokasi,
+    .judul-gift {
+        font-size: 36px;
+    }
+    .map-box iframe {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .judul-lokasi,
+    .judul-gift {
+        font-size: 32px;
+    }
+    .alamat-lokasi {
+        font-size: 13px;
+    }
+    .kartu-gift {
+        padding: 15px;
+    }
+    .kartu-gift .nomor-rekening {
+        font-size: 20px;
+    }
 }
 
 /* ===========================
@@ -429,6 +1196,7 @@ HERO
 
 #hero{
 
+    padding-top:120px;
     height:100vh;
 
     background:url("../images/hero.jpg") center center/cover no-repeat;
@@ -445,17 +1213,58 @@ HERO
 
     color:white;
 
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:1.2s ease;
+
+
+}
+
+#hero.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
 }
 
 #hero::before{
 
     content:"";
-
+    
     position:absolute;
 
     inset:0;
 
-    background:rgba(0,0,0,.45);
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(40,20,25,.40),
+        rgba(129,11,56,.30),
+        rgba(0,0,0,.55)
+    );
+
+}
+
+.hero-frame{
+
+    position:absolute;
+    inset:0;
+
+    z-index:2;
+    pointer-events:none;
+
+}
+
+.hero-frame img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:fill;
+    display:block;
 
 }
 
@@ -463,26 +1272,40 @@ HERO
 
     position:relative;
 
-    z-index:2;
+    z-index:3;
+
+    max-width:700px;
+
+    padding:20px;
+
+    animation:fadeUp 1.3s ease;
+
+    filter:drop-shadow(0 5px 20px rgba(0,0,0,.25));
 
 }
 
 .hero-content h4{
 
-    letter-spacing:3px;
+    letter-spacing:6px;
 
-    font-size:20px;
+    font-size:18px;
 
-    margin-bottom:20px;
+    font-weight:500;
+
+    text-transform:uppercase;
+
+    opacity:.95;
+
+    margin-bottom:25px;
 
 }
 
 .hero-content h1{
-
-    font-size:70px;
-
-    line-height:1.2;
-
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.2;
+    font-weight: 700; /* Ketebalan sedang agar tetap jelas */
+    text-shadow: 0 3px 12px rgba(0,0,0,.3);
 }
 
 .hero-content p{
@@ -491,6 +1314,101 @@ HERO
 
     font-size:22px;
 
+    letter-spacing:2px;
+
+    font-weight:300;
+
+}
+
+.hero-divider{
+
+    width:120px;
+
+    height:2px;
+
+    background:white;
+
+    margin:0 auto 30px;
+
+    opacity:.8;
+
+}
+
+/* =====================================
+   WAYANG DI HERO - UKURAN BESAR
+===================================== */
+
+#hero .wayang {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hero .wayang img {
+    width: 100%;
+    display: block;
+}
+
+/* Wayang Kiri Bawah di Hero - LEBIH BESAR */
+#hero .wayang-left {
+    bottom: 3%;
+    left: 20px;
+    width: 110px !important;
+    animation: wayangSwayLeft 5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Wayang Kanan Bawah di Hero - LEBIH BESAR */
+#hero .wayang-right {
+    bottom: 3%;
+    right: 20px;
+    width: 110px !important;
+    animation: wayangSwayRight 5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Animasi Goyang (tetap sama) */
+@keyframes wayangSwayLeft {
+    0% { transform: rotate(-8deg) translateX(0); }
+    25% { transform: rotate(12deg) translateX(10px); }
+    50% { transform: rotate(-6deg) translateX(-6px); }
+    75% { transform: rotate(10deg) translateX(8px); }
+    100% { transform: rotate(-8deg) translateX(0); }
+}
+
+@keyframes wayangSwayRight {
+    0% { transform: rotate(8deg) translateX(0); }
+    25% { transform: rotate(-12deg) translateX(-10px); }
+    50% { transform: rotate(6deg) translateX(6px); }
+    75% { transform: rotate(-10deg) translateX(-8px); }
+    100% { transform: rotate(8deg) translateX(0); }
+}
+
+/* Responsive Mobile - DIPERBESAR JUGA */
+@media (max-width: 768px) {
+    #hero .wayang-left {
+        width: 140px;  /* Dari 90px → 140px */
+        bottom: 3%;
+        left: 15px;
+    }
+    #hero .wayang-right {
+        width: 140px;  /* Dari 90px → 140px */
+        bottom: 3%;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #hero .wayang-left {
+        width: 100px;  /* Dari 65px → 100px */
+        bottom: 2%;
+        left: 10px;
+    }
+    #hero .wayang-right {
+        width: 100px;  /* Dari 65px → 100px */
+        bottom: 2%;
+        right: 10px;
+    }
 }
 
 /* ===========================
@@ -516,96 +1434,124 @@ SCROLL ANIMATION
 }
 
 /* ===========================
-BOTTOM NAVIGATION
+   BOTTOM NAVIGATION
 =========================== */
 
-#bottomNav{
+#bottomNav {
 
-    position:fixed;
+    position: fixed;
 
-    bottom:15px;
+    left: 50%;
+    bottom: 20px;
 
-    left:50%;
+    transform: translateX(-50%);
 
-    transform:translateX(-50%);
+    width: min(95%, 850px);
 
-    width:95%;
+    display: flex;
 
-    max-width:500px;
+    justify-content: space-around;
+    align-items: center;
 
-    background:#ffffff;
+    background: rgba(255,255,255,.88);
 
-    border-radius:40px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
-    display:flex;
+    border: 1px solid rgba(255,255,255,.5);
 
-    justify-content:space-around;
+    border-radius: 20px;
 
-    align-items:center;
+    padding: 10px;
 
-    padding:10px 5px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15);
 
-    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    z-index: 999;
 
-    z-index:999;
+    overflow: hidden;
+}
+
+
+/* LINK NAVIGASI */
+
+#bottomNav a {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #555;
+
+    text-decoration: none;
+
+    padding: 8px 6px;
+
+    border-radius: 15px;
+
+    transition:
+        color .3s ease,
+        background .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+
+    text-align: center;
+}
+
+
+/* ICON */
+
+#bottomNav a i {
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+
+    line-height: 1;
+}
+
+
+/* LABEL */
+
+#bottomNav a small {
+
+    font-size: 12px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* HOVER */
+
+#bottomNav a:hover {
+
+    color: #810B38;
 
 }
 
-#bottomNav a{
 
-    text-decoration:none;
+/* ACTIVE */
 
-    color:#810B38;
+#bottomNav a.active {
 
-    display:flex;
+    background: #810B38;
 
-    flex-direction:column;
+    color: #FFFFFF;
 
-    align-items:center;
+    transform: translateY(-3px);
 
-    font-size:20px;
-
-    transition:.3s;
-
-}
-
-#bottomNav a.active{
-
-    color:#ffffff;
-
-    background:#810B38;
-
-    border-radius:30px;
-
-    padding:8px 12px;
-
-    transform:translateY(-5px);
-
-}
-
-#bottomNav a small{
-
-    font-size:11px;
-
-    margin-top:3px;
-
-}
-
-#bottomNav a:hover{
-
-    transform:translateY(-3px);
-
-}
-
-#bottomNav a span{
-
-    font-size:20px;
-
-}
-
-#bottomNav a small{
-
-    font-size:11px;
+    box-shadow:
+        0 5px 15px rgba(129,11,56,.25);
 
 }
 
@@ -621,47 +1567,71 @@ COUPLE
 
 .couple-wrapper{
 
-    margin-top:50px;
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:55px;
+
+    flex-wrap:wrap;
+
+    margin-top:70px;
 
 }
 
 .couple-card{
 
+    width:360px;
+
     background:white;
 
-    padding:40px 25px;
+    border-radius:28px;
 
-    border-radius:25px;
+    padding:45px 35px;
 
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    text-align:center;
 
-    max-width:420px;
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
 
-    margin:0 auto;
+    transition:.4s;
 
 }
 
 .couple-card img{
 
-    width:180px;
+    width:220px;
 
-    height:180px;
-
-    border-radius:50%;
+    height:220px;
 
     object-fit:cover;
 
-    border:6px solid #810B38;
+    border-radius:50%;
+
+    border:8px solid #F5E9E9;
+
+    margin-bottom:25px;
+
+    transition:.4s;
+
+}
+
+.couple-card:hover img{
+
+    transform:scale(1.05);
 
 }
 
 .couple-card h3{
 
-    margin-top:25px;
+    font-family:'Great Vibes', cursive;
 
-    font-size:30px;
+    font-size:48px;
 
     color:#810B38;
+
+    margin-bottom:15px;
 
 }
 
@@ -683,19 +1653,19 @@ COUPLE
 
 .instagram{
 
-    display:inline-block;
+    display:inline-flex;
 
-    margin-top:25px;
+    align-items:center;
 
-    padding:12px 25px;
+    gap:8px;
 
-    background:#810B38;
+    margin-top:22px;
 
-    color:white;
+    color:#810B38;
 
     text-decoration:none;
 
-    border-radius:30px;
+    font-weight:600;
 
     transition:.3s;
 
@@ -703,200 +1673,825 @@ COUPLE
 
 .instagram:hover{
 
-    transform:translateY(-4px);
+    color:#B51F59;
 
 }
 
 .love-icon{
 
-    font-size:50px;
+    width:85px;
 
-    color:#810B38;
+    height:85px;
 
-    margin:40px 0;
-
-}
-
-/* ===========================
-EVENT
-=========================== */
-
-#event{
-
-    text-align:center;
-
-}
-
-.event-wrapper{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    gap:35px;
-
-    margin-top:45px;
-
-}
-
-.event-card{
-
-    background:white;
-
-    width:340px;
-
-    padding:35px;
-
-    border-radius:25px;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-
-    transition:.3s;
-
-}
-
-.event-card:hover{
-
-    transform:translateY(-8px);
-
-}
-
-.event-icon{
-
-    font-size:55px;
-
-    margin-bottom:20px;
-
-}
-
-.event-card h3{
-
-    color:#810B38;
-
-    margin-bottom:20px;
-
-    font-size:30px;
-
-}
-
-.event-card p{
-
-    margin:10px 0;
-
-    font-size:17px;
-
-}
-
-.event-button{
-
-    display:inline-block;
-
-    margin-top:25px;
-
-    padding:14px 28px;
-
-    border-radius:30px;
+    border-radius:50%;
 
     background:#810B38;
 
-    color:white;
-
-    text-decoration:none;
-
-    transition:.3s;
-
-}
-
-.event-button:hover{
-
-    transform:translateY(-3px);
-
-}
-
-/* ===========================
-COUNTDOWN
-=========================== */
-
-#countdown{
-
-    text-align:center;
-
-}
-
-.countdown-text{
-
-    margin-top:15px;
-
-    color:#555;
-
-    font-size:17px;
-
-}
-
-.countdown-box{
-
-    margin-top:45px;
-
     display:flex;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    gap:20px;
-
-}
-
-.count-item{
-
-    width:110px;
-
-    height:110px;
-
-    background:white;
-
-    border-radius:20px;
-
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-
-    display:flex;
-
-    flex-direction:column;
 
     justify-content:center;
 
     align-items:center;
 
-    transition:.3s;
+    color:white;
+
+    font-size:30px;
+
+    box-shadow:0 10px 30px rgba(129,11,56,.25);
 
 }
 
-.count-item:hover{
+.couple-card:hover{
 
-    transform:translateY(-6px);
+    transform:translateY(-12px);
 
-}
-
-.count-item span{
-
-    font-size:40px;
-
-    font-weight:bold;
-
-    color:#810B38;
+    box-shadow:0 30px 55px rgba(129,11,56,.18);
 
 }
 
-.count-item small{
+/* ==========================================================
+   COUPLE FRAME
+========================================================== */
 
-    margin-top:10px;
+#couple {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block;
+}
 
-    color:#666;
+.couple-wrapper-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+}
 
-    font-size:15px;
 
+/* ==========================================================
+   FRAME MEMPELAI
+========================================================== */
+
+.couple-frame-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    display: block;
+    line-height: 0;
+}
+
+
+/* ==========================================================
+   FOTO MEMPELAI PRIA
+========================================================== */
+
+.couple-photo-inside {
+
+    position: absolute;
+
+    top: 73.5%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 57%;
+    height: auto;
+
+    aspect-ratio: 1 / 1.09;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 50%;
+
+    z-index: 10;
+
+    display: block;
+}
+
+
+/* ==========================================================
+   FRAME
+========================================================== */
+
+.couple-frame-overlay {
+
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    position: relative;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================================
+   CARD PRIA (BERADA DI ANTARA FRAME PRIA & WANITA)
+========================================================== */
+
+.couple-text-below-frame.groom-middle-card {
+    position: relative;
+    width: 80%;
+    max-width: 450px;
+    
+    /* KUNCI: Margin negatif agar mepet ke atas DAN ke bawah */
+    margin: -45px auto -45px auto; 
+    z-index: 20; /* Agar menimpa bagian tepi frame */
+    
+    background: #FBF6F2;
+    padding: 20px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(129, 11, 56, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.couple-text-below-frame.groom-middle-card .groom-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 40px;
+    color: #810B38;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 5px 0;
+}
+
+.couple-text-below-frame.groom-middle-card .parent-name {
+    margin: 0;
+    color: #810B38;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.couple-text-below-frame.groom-middle-card .parent-name span {
+    display: inline-block;
+}
+
+
+/* ==========================================================
+   MEMPELAI WANITA
+========================================================== */
+
+.bride-frame-container {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    display: block;
+
+    line-height: 0;
+}
+
+
+/* ==========================================================
+   FOTO WANITA
+========================================================== */
+
+.bride-photo-inside {
+
+    position: absolute;
+
+    top: 36%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 52%;
+
+    /* Dibuat sedikit lebih lonjong ke bawah */
+    height: 72vw;
+
+    object-fit: cover;
+
+    object-position: center center;
+
+    border-radius: 50%;
+
+    z-index: 10;
+
+    display: block;
+}
+
+
+/* ==========================================================
+   FRAME WANITA
+========================================================== */
+
+.bride-frame-overlay {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    position: relative;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* ==========================================================
+   TEKS WANITA (MENIMPA BAGIAN BAWAH FRAME)
+========================================================== */
+
+.bride-text-below-frame {
+    /* UBAH MENJADI ABSOLUTE AGAR MENIMPA FRAME */
+    position: absolute;
+    bottom: 30%; /* Posisi di bagian bawah frame */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15; /* Harus lebih tinggi dari frame (z-index:1) */
+
+    width: 80%;
+    max-width: 450px;
+    
+    background: #FBF6F2;
+    padding: 15px 10px; /* Padding sedikit dikecilkan agar pas di dalam bawah frame */
+    border-radius: 20px;
+    border: 1px solid rgba(129, 11, 56, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.bride-text-below-frame .groom-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 40px; /* Dikecilkan sedikit agar muat */
+    color: #810B38;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 5px 0;
+}
+
+.bride-text-below-frame .parent-name {
+    margin: 0;
+    color: #810B38;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.bride-text-below-frame .parent-name span {
+    display: inline-block;
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+    .couple-photo-inside {
+        width: 57%;
+        height: 62vw;
+    }
+
+    .bride-photo-inside {
+        width: 52%;
+        height: 62vw;
+    }
+
+    .couple-text-below-frame,
+    .bride-text-below-frame {
+        width: 85%;
+        padding: 12px 8px;
+        bottom: 30%;
+    }
+
+    .couple-text-below-frame.groom-middle-card {
+        width: 85%;
+        padding: 15px 10px;
+        margin: -35px auto -35px auto; 
+    }
+    .bride-text-below-frame .groom-title {
+        font-size: 32px;
+    }
+
+    .couple-text-below-frame.groom-middle-card .groom-title {
+        font-size: 32px;
+    }
+     .couple-text-below-frame.groom-middle-card .parent-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .bride-text-below-frame .parent-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 480px) {
+    .couple-photo-inside {
+        width: 58%;
+        height: 63vw;
+    }
+
+    .bride-photo-inside {
+        width: 52%;
+        height: 65vw;
+    }
+
+    .couple-text-below-frame.groom-middle-card {
+        width: 88%;
+        padding: 12px 8px;
+        margin: -25px auto -25px auto;
+    }
+    .bride-text-below-frame {
+        width: 88%;
+        padding: 10px 6px;
+        bottom: 30%;
+    }
+
+    .couple-text-below-frame.groom-middle-card .groom-title {
+        font-size: 28px;
+    }
+    .bride-text-below-frame .groom-title {
+        font-size: 28px;
+    }
+
+    .couple-text-below-frame.groom-middle-card .parent-name {
+        font-size: 11px;
+        letter-spacing: .8px;
+        line-height: 1.6;
+    }
+    .bride-text-below-frame .parent-name {
+        font-size: 11px;
+        letter-spacing: .8px;
+        line-height: 1.6;
+    }
+}
+
+/* ===========================
+EVENT FRAME (MEPET DENGAN COUNTDOWN)
+=========================== */
+
+#event {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block;
+    background: #F7EFE8;
+}
+
+/* Gambar Frame Event */
+.event-frame-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.event-frame-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Pembungkus Konten Acara */
+.event-content-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.event-box-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    color: #810B38;
+    font-weight: 600;
+}
+
+/* =====================
+   AKAD
+===================== */
+
+.akad-section {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* =====================
+   GARIS PEMBATAS
+===================== */
+
+.event-divider {
+    position: absolute;
+    top: 48%; /* Posisi di antara Akad & Resepsi */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #810B38;
+    z-index: 5;
+    width: 100%;
+}
+
+.event-divider i {
+    font-size: 20px;
+}
+
+.event-divider .fa-heart {
+    font-size: 14px;
+}
+
+/* =====================
+   RESEPSI
+===================== */
+
+.resepsi-section {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* JUDUL ACARA (TIDAK DIUBAH) */
+.event-title {
+    font-family: 'Playfair Display', cursive;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 8px 0 16px;
+    color: #810B38;
+}
+
+/* TANGGAL LENGKAP DENGAN HARI (DIPERBESAR) */
+.event-full-date {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px; /* SEBELUMNYA 16px */
+    font-weight: 600;
+    margin: 0 0 6px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #810B38;
+}
+
+/* JAM (DIPERBESAR) */
+.event-time {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px; /* SEBELUMNYA 18px */
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 1px;
+    color: #810B38;
+}
+
+/* IKON LOKASI */
+.event-location {
+    margin-top: 28px;
+    font-size: 24px;
+    color: #810B38;
+    line-height: 1;
+}
+
+/* NAMA TEMPAT (DIPERBESAR) */
+.event-location-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px; /* SEBELUMNYA 16px */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #810B38;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+/* ALAMAT LENGKAP (DIPERBESAR) */
+.event-address {
+    font-size: 16px; /* SEBELUMNYA 14px */
+    font-weight: 400;
+    color: #810B38;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+/* TOMBOL SEE LOCATION (DIPERBESAR) */
+.event-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 34px;
+    background: #810B38;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px; /* SEBELUMNYA 14px */
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(129, 11, 56, 0.25);
+}
+
+/* ==========================================================
+RESPONSIVE MOBILE EVENT
+========================================================== */
+
+@media (max-width: 768px) {
+    .event-box-v2 {
+        max-width: 90%;
+    }
+
+    .akad-section {
+        top: 8%;
+    }
+
+    .resepsi-section {
+        top: 56%;
+    }
+
+    .event-title {
+        font-size: 42px; /* TIDAK DIUBAH, tetap 42px */
+    }
+
+    /* HARI TANGGAL (DIPERBESAR DI HP) */
+    .event-full-date {
+        font-size: 15px;
+    }
+
+    /* JAM (DIPERBESAR DI HP) */
+    .event-time {
+        font-size: 16px;
+    }
+
+    .event-location {
+        margin-top: 24px;
+        font-size: 21px;
+    }
+
+    .event-location-name {
+        font-size: 15px;
+    }
+
+    .event-address {
+        font-size: 13px;
+    }
+
+    .event-button {
+        font-size: 14px;
+        padding: 12px 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .akad-section {
+        top: 7%;
+    }
+
+    .resepsi-section {
+        top: 55%;
+    }
+
+    .event-title {
+        font-size: 40px; /* TIDAK DIUBAH, tetap 40px */
+        line-height: 1.1;
+        margin: 8px 0 15px;
+    }
+
+    .event-ornament-top {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    /* HARI TANGGAL (DIPERBESAR DI HP KECIL) */
+    .event-full-date {
+        font-size: 13px;
+        margin-bottom: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    /* JAM (DIPERBESAR DI HP KECIL) */
+    .event-time {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    .event-location {
+        margin-top: 28px;
+        font-size: 21px;
+    }
+
+    .event-location-name {
+        font-size: 14px;
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+
+    .event-address {
+        font-size: 12px;
+        max-width: 230px;
+        line-height: 1.7;
+    }
+
+    .event-button {
+       margin-top: 20px;
+        padding: 12px 24px;
+        font-size: 13px;
+    }
+}
+
+/* ===========================
+COUNTDOWN FRAME (MEPET DENGAN FRAME WANITA)
+=========================== */
+
+#countdown {
+    position: relative;
+    padding: 0 !important; /* Menghilangkan jarak bawaan section */
+    margin: 0 !important;
+    display: block;
+    background: #F7EFE8; /* Background warna default undangan */
+}
+
+/* Gambar Frame Countdown */
+.countdown-frame-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.countdown-frame-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Pembungkus Konten (Agar posisi teks di atas frame) */
+.countdown-content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    padding: 10px;
+}
+
+/* Kotak utama countdown */
+.countdown-box-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    max-width: 450px;
+    margin-top: -420px; /* Menyesuaikan posisi vertikal agar berada di tengah busur frame */
+}
+
+/* Baris angka (Hari Jam, Menit Detik) */
+.countdown-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+}
+
+/* Item Angka */
+.count-item-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #810B38;
+}
+
+.count-item-v2 span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.count-item-v2 small {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* Tombol Save to Calendar */
+.save-calendar-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: #810B38;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(129, 11, 56, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.save-calendar-btn:hover {
+    transform: translateY(-3px);
+    background: #a30e46;
+    box-shadow: 0 8px 25px rgba(129, 11, 56, 0.4);
+}
+
+.save-calendar-btn i {
+    font-size: 18px;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .countdown-box-v2 {
+        gap: 5px;
+        margin-top: -290px;
+    }
+    .countdown-row {
+        gap: 25px;
+    }
+    .count-item-v2 span {
+        font-size: 32px;
+    }
+    .count-item-v2 small {
+        font-size: 12px;
+    }
+    .save-calendar-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-box-v2 {
+        gap: 5px;
+        margin-top: -280px;
+    }
+    .countdown-row {
+        gap: 20px;
+    }
+    .count-item-v2 span {
+        font-size: 26px;
+    }
+    .count-item-v2 small {
+        font-size: 11px;
+    }
+    .save-calendar-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+        margin-top: 10px;
+        gap: 8px;
+    }
 }
 
 /* ===========================
@@ -909,7 +2504,7 @@ MUSIC BUTTON
 
     right:20px;
 
-    bottom:95px;
+    bottom:110px;
 
     width:60px;
 
@@ -945,23 +2540,1268 @@ MUSIC BUTTON
 
 }
 
+/* ===========================
+SALAM & AYAT
+=========================== */
 
-/* Responsive Design mobile */
+#salam,
+#ayat{
 
-@media(max-width:768px){
+    margin-top:-60px;
+    position:relative;
+    z-index:5;
+
+}
+
+.section-card{
+
+    max-width:850px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:60px 45px;
+
+    border-radius:25px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.section-icon{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+}
+
+.section-card h2{
+
+    color:#810B38;
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.section-line{
+
+    width:120px;
+
+    height:2px;
+
+    background:#810B38;
+
+    margin:20px auto 30px;
+
+    opacity:.6;
+
+}
+
+.section-card p{
+
+    font-size:18px;
+
+    line-height:2;
+
+    color:#555;
+
+}
+
+.section-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+
+}
+
+.section-icon i,
+.event-icon i,
+.instagram i,
+nav i,
+.map-button i,
+#musicButton i{
+
+    font-size:22px;
+
+}
+
+/* ===========================
+   AYAT - REVISI
+=========================== */
+
+#ayat {
+    text-align: center;
+    padding: 0;
+    position: relative;
+}
+
+.ayat-frame {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.ayat-frame-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===========================
+   ISI AYAT DI DALAM FRAME - REVISI
+=========================== */
+
+.ayat-content {
+    position: absolute;
+    top: 55%; /* DIPERBAIKI: dari 50% menjadi 55% (turun ke bawah) */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48%;
+    max-width: 550px;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 10px;
+}
+
+.ayat-content h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0 0 20px 0;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.ayat-content p {
+    margin: 0 auto;
+    width: 85%;
+    max-width: 400px;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(14px, 1.5vw, 20px);
+    line-height: 1.9;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* =====================================
+   WAYANG DI AYAT - UKURAN BESAR
+===================================== */
+
+#ayat .wayang-ayat {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#ayat .wayang-ayat img {
+    width: 100%;
+    display: block;
+}
+
+/* Wayang Kiri di Ayat - DIPERBESAR */
+#ayat .wayang-ayat-left {
+    bottom: 0%;
+    left: 20px;
+    width: 190px;  /* Dari 100px → 180px */
+    animation: wayangAyatSwayLeft 4.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Wayang Kanan di Ayat - DIPERBESAR */
+#ayat .wayang-ayat-right {
+    bottom: 0%;
+    right: 20px;
+    width: 190px;  /* Dari 100px → 180px */
+    animation: wayangAyatSwayRight 4.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* Animasi Goyang Wayang Ayat - Kiri (tetap sama) */
+@keyframes wayangAyatSwayLeft {
+    0% { transform: rotate(-10deg) translateX(0); }
+    25% { transform: rotate(15deg) translateX(12px); }
+    50% { transform: rotate(-8deg) translateX(-8px); }
+    75% { transform: rotate(12deg) translateX(10px); }
+    100% { transform: rotate(-10deg) translateX(0); }
+}
+
+/* Animasi Goyang Wayang Ayat - Kanan (tetap sama) */
+@keyframes wayangAyatSwayRight {
+    0% { transform: rotate(10deg) translateX(0); }
+    25% { transform: rotate(-15deg) translateX(-12px); }
+    50% { transform: rotate(8deg) translateX(8px); }
+    75% { transform: rotate(-12deg) translateX(-10px); }
+    100% { transform: rotate(10deg) translateX(0); }
+}
+
+/* Responsive Mobile - DIPERBESAR JUGA */
+@media (max-width: 768px) {
+    #ayat .wayang-ayat-left {
+        width: 130px;  /* Dari 70px → 120px */
+        bottom: 3%;
+        left: 10px;
+    }
+    #ayat .wayang-ayat-right {
+        width: 130px;  /* Dari 70px → 120px */
+        bottom: 3%;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    #ayat .wayang-ayat-left {
+        width: 90px;  /* Dari 50px → 80px */
+        bottom: 2%;
+        left: 5px;
+    }
+    #ayat .wayang-ayat-right {
+        width: 90px;  /* Dari 50px → 80px */
+        bottom: 2%;
+        right: 5px;
+    }
+}
+
+
+/* ===========================
+RSVP FRAME (TAMPILAN BARU, FORM TIDAK DIUBAH)
+=========================== */
+
+#rsvp {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #F7EFE8;
+}
+
+/* Gambar Frame RSVP */
+.rsvp-frame-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.rsvp-frame-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Konten RSVP di atas frame */
+.rsvp-content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 2;
+    padding: 20px;
+    padding-bottom: 50px;
+}
+
+/* Judul RSVP */
+.judul-rsvp {
+    font-family: 'Great Vibes', cursive;
+    font-size: 54px;
+    color: #810B38;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Form RSVP */
+.rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 200px; /* Diperkecil dari 250px */
+}
+
+/* SEMUA INPUT dan TEXTAREA (Jadikan kotak putih membulat) */
+.rsvp-form input[type=text],
+.rsvp-form input[type=number],
+.rsvp-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(129, 11, 56, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Fokus input */
+.rsvp-form input[type=text]:focus,
+.rsvp-form input[type=number]:focus,
+.rsvp-form textarea:focus {
+    border-color: #810B38;
+    box-shadow: 0 0 0 4px rgba(129, 11, 56, 0.1);
+}
+
+/* HILANGKAN LABEL (karena kita ingin tampilan seperti referensi tanpa teks label panjang) */
+.rsvp-form label {
+    display: none;
+}
+
+/* Ubah Radio Group menjadi SELECT (opsional tapi biarkan tetap radio) */
+.rsvp-form .radio-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(129, 11, 56, 0.2);
+    border-radius: 30px;
+    padding: 5px;
+}
+
+.rsvp-form .radio-item {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 25px;
+    font-size: 14px;
+    color: #810B38;
+    cursor: pointer;
+}
+
+.rsvp-form .radio-item input[type="radio"] {
+    accent-color: #810B38;
+    margin: 0;
+}
+
+/* RADIO YANG DIPILIH (Hadir) otomatis lebih menonjol */
+.rsvp-form .radio-item:has(input[type="radio"]:checked) {
+    background: #810B38;
+    color: white;
+}
+
+/* TOMBOL SUBMIT (Ubah menjadi cokelat/emas tua) */
+.rsvp-form .main-button {
+    margin-top: 10px;
+    padding: 10px; /* Padding dikurangi */
+    background: #8B5E3C; /* Warna cokelat tua */
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px; /* Ukuran font dikurangi */
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 80%; /* Lebar tombol diperkecil */
+    max-width: 150px; /* Batas maksimal diperkecil */
+    margin-left: auto;
+    margin-right: auto; /* Agar tombol tetap di tengah */
+}
+
+.rsvp-form .main-button:hover {
+    transform: translateY(-3px);
+    background: #6E4429;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .judul-rsvp {
+        font-size: 42px;
+    }
+    .rsvp-form {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .judul-rsvp {
+        font-size: 36px;
+    }
+    .rsvp-form {
+        padding: 0 10px;
+    }
+}
+
+/* ===========================
+UCAPAN (WORDS FOR US)
+=========================== */
+
+#wishes {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #F7EFE8;
+}
+
+/* Gambar Frame Ucapan */
+.ucapan-frame-bg {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.ucapan-frame-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Konten Ucapan */
+.ucapan-content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Ubah dari center ke flex-start */
+    align-items: center;
+    z-index: 2;
+    padding: 20px;
+    padding-top: 100px; /* Tambahkan jarak atas agar judul turun */
+}
+
+/* Judul */
+.judul-ucapan {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #810B38;
+    margin-top: 100px; /* Turunkan judul */
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form Ucapan */
+.form-ucapan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 250px; /* Diperkecil dari 350px */
+    margin-bottom: 20px;
+}
+
+.form-ucapan input,
+.form-ucapan textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid rgba(129, 11, 56, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.form-ucapan input:focus,
+.form-ucapan textarea:focus {
+    border-color: #810B38;
+    box-shadow: 0 0 0 4px rgba(129, 11, 56, 0.1);
+}
+
+.form-ucapan textarea {
+    resize: none;
+}
+
+/* Tombol Send Greeting */
+.tombol-ucapan {
+    margin-top: 10px;
+    padding: 10px; /* Padding dikurangi */
+    background: #8B5E3C; /* Warna cokelat/emas tua */
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; /* Ukuran font dikurangi */
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 80%; /* Lebar tombol diperkecil */
+    max-width: 160px; /* Batas maksimal diperkecil */
+    margin-left: auto;
+    margin-right: auto; /* Agar tombol tetap di tengah */
+}
+
+.tombol-ucapan:hover {
+    transform: translateY(-3px);
+    background: #6E4429;
+}
+
+/* Daftar Ucapan */
+.daftar-ucapan {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Kartu Ucapan */
+.kartu-ucapan {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px; /* Padding dikurangi */
+    border-radius: 12px;
+    border: 1px solid rgba(129, 11, 56, 0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    width: 90%; /* Lebar kartu diperkecil */
+    max-width: 300px; /* Batas maksimal diperkecil */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-ucapan h4 {
+    font-size: 12px; /* Ukuran font dikurangi */
+    color: #810B38;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-ucapan small {
+    font-size: 10px; /* Ukuran font dikurangi */
+    color: #999;
+}
+
+.isi-ucapan {
+    font-size: 12px; /* Ukuran font dikurangi */
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .judul-ucapan {
+        font-size: 36px;
+    }
+    .form-ucapan {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .judul-ucapan {
+        font-size: 32px;
+    }
+    .form-ucapan {
+        max-width: 90%;
+    }
+}
+
+/* ===========================
+GIFT
+=========================== */
+
+#gift{
+
+    text-align:center;
+    background:#FDF8F4;
+}
+
+.gift-card{
+
+    max-width:500px;
+    margin:auto;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+
+.gift-card h3{
+
+    color:#810B38;
+    font-size:28px;
+
+    margin-bottom:15px;
+}
+
+#rekening{
+
+    font-size:24px;
+    font-weight:600;
+
+    margin:20px 0;
+
+    letter-spacing:2px;
+}
+
+.gift-card .main-button{
+
+    width:100%;
+    max-width:280px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+#footer{
+
+    background:#F7EFE8;
+
+    padding:70px 20px 95px;
+
+    text-align:center;
+
+}
+
+.footer-wrapper{
+
+    max-width:420px;
+
+    margin:auto;
+
+}
+
+.footer-wrapper h2{
+
+    font-family:'Great Vibes',cursive;
+
+    color:#A12632;
+
+    font-size:72px;
+
+    font-weight:400;
+
+}
+
+.footer-subtitle{
+
+    margin-top:10px;
+
+    color:#A12632;
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    line-height:2;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.footer-frame{
+
+    position:relative;
+
+    width:calc(100% + 40px);
+
+    margin:18px -20px 25px;
+
+}
+
+.footer-bg{
+
+    width:100%;
+    display:block;
+    object-fit:cover;
+
+}
+
+.footer-photo{
+
+    position:absolute;
+
+    top:56%;
+
+    left:50%;
+
+    width:170px;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    transform:translate(-50%,-50%);
+
+}
+
+.with-love{
+
+    display:block;
+
+    margin-top:20px;
+
+    color:#A12632;
+
+    font-weight:600;
+
+    letter-spacing:2px;
+
+}
+
+.footer-wrapper h3{
+
+    font-family:'Great Vibes',cursive;
+
+    color:#A12632;
+
+    font-size:58px;
+
+    font-weight:400;
+
+    margin-top:12px;
+
+}
+
+
+
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes coverZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+
+/* ==========================================================
+RESPONSIVE MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+    .cover-bg{
+
+        background:url("../images/cover-mobile.jpg") center center/cover no-repeat;
+
+    }
+
+    section{
+        padding:60px 20px;
+    }
+
+    /* COVER */
+
+    .logo{
+        width:90px;
+    }
+
+    .cover-content{
+        width:100%;
+        padding:20px;
+    }
+
+    .cover-content h4{
+        font-size:14px;
+        letter-spacing:3px;
+    }
+
+    .cover-content h1{
+        font-size:52px;
+        line-height:1.2;
+    }
+
+    .cover-content p{
+        font-size:16px;
+    }
+
+    .cover-flower{
+
+        display:block;
+
+    }
+
+    .guest-name{
+        width:100%;
+        padding:15px;
+    }
+
+    .guest-name h3{
+        font-size:22px;
+    }
+
+    .main-button{
+        width:100%;
+        max-width:280px;
+        height:54px;
+    }
+
+    .flower-transition{
+        height: 80px;
+        margin-top: -40px;
+        margin-bottom: -40px;
+    }
+
+    .flower-transition img{
+        width: 58vw;
+        left: 43%;
+        transform: translate(-50%, -60%);
+    }
+
+    /* HERO */
+
+    #hero{
+        height:90vh;
+    }
+
+    .hero-content h4{
+        font-size:14px;
+        letter-spacing:3px;
+    }
+
+    .hero-content h1{
+        font-size:56px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .hero-divider{
+        width:90px;
+    }
+
+
+    /* SECTION */
+
+    .section-card{
+        padding:35px 22px;
+    }
+
+    .section-card h2{
+        font-size:26px;
+    }
+
+    .section-card p{
+        font-size:15px;
+        line-height:1.8;
+    }
+
+
+    /* COUPLE */
+
+    .couple-wrapper{
+        gap:35px;
+    }
+
+    .couple-card{
+        width:100%;
+        padding:35px 20px;
+    }
+
+    .couple-card img{
+        width:170px;
+        height:170px;
+    }
+
+    .couple-card h3{
+        font-size:40px;
+    }
+
+    .love-icon{
+        width:65px;
+        height:65px;
+        font-size:22px;
+    }
+
+
+    /* COUNTDOWN */
+
+    .countdown-box{
+        gap:15px;
+    }
 
     .count-item{
-
-        width:80px;
-
-        height:80px;
-
+        width:45%;
+        padding:20px 10px;
     }
 
     .count-item span{
+        font-size:32px;
+    }
 
+    .count-item small{
+        font-size:14px;
+    }
+
+    .count-item i{
+        font-size:20px;
+    }
+
+
+    /* EVENT */
+
+    .event-card{
+        width:100%;
+        padding:30px 25px;
+    }
+
+    .event-card h3{
+        font-size:25px;
+    }
+
+    .event-card p{
+        font-size:15px;
+    }
+
+
+    /* GALLERY */
+
+    .gallery-wrapper{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .gallery-item{
+
+    object-fit:cover;
+
+    object-position:center;
+
+}
+
+
+    /* MAP */
+
+    .map-box iframe{
+        height:280px;
+    }
+
+
+    /* RSVP */
+
+    .rsvp-card{
+        padding:30px 20px;
+    }
+
+    .rsvp-card h2{
         font-size:28px;
+    }
+
+
+    /* WISH */
+
+    #wishContainer{
+        grid-template-columns:1fr;
+    }
+
+
+    /* MUSIC */
+
+    #musicButton{
+        width:55px;
+        height:55px;
+        font-size:24px;
+        right:15px;
+        bottom:95px;
+    }
+
+    #prevImage{
+
+        left:10px;
 
     }
 
+    #nextImage{
+
+        right:10px;
+
+    }
+
+    #prevImage,
+    #nextImage{
+
+        width:45px;
+
+        height:45px;
+
+        font-size:20px;
+
+    }
+
+    #lightboxImage{
+
+        max-width:95vw;
+
+    }
+
+    /* ===========================
+   BOTTOM NAVIGATION MOBILE
+=========================== */
+
+#bottomNav {
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    transform: none;
+
+    width: 100%;
+    max-width: none;
+
+    border-radius: 20px 20px 0 0;
+
+    padding:
+        9px
+        6px
+        calc(9px + env(safe-area-inset-bottom));
+
+    gap: 3px;
+
+    overflow: hidden;
+}
+
+
+/* LINK MOBILE */
+
+#bottomNav a {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 8px 4px;
+
+    border-radius: 14px;
+}
+
+
+/* ICON MOBILE */
+
+#bottomNav a i {
+
+    font-size: 20px;
+
+    margin-bottom: 4px;
+}
+
+
+/* TEXT MOBILE */
+
+#bottomNav a small {
+
+    font-size: 10px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* ACTIVE MOBILE */
+
+#bottomNav a.active {
+
+    transform: translateY(-2px);
+
+}
+
+/* FOOTER */
+
+#footer{
+
+    background:#F7EFE8;
+    padding:60px 20px 70px;
+
+}
+
+.footer-content h2{
+
+    font-size:48px;
+
+}
+
+.footer-content h3{
+
+    font-size:42px;
+
+}
+
+.footer-content p{
+
+    font-size:16px;
+
+}
+
+.footer-wrapper{
+
+    max-width:none;
+
+    width:100%;
+
+}
+
+/* ===========================
+   AYAT MOBILE
+=========================== */
+
+.ayat-content {
+        width: 55%;
+        top: 56%; /* DIPERBAIKI: dari 50% menjadi 56% untuk mobile */
+    }
+
+    .ayat-content h3 {
+        font-size: clamp(26px, 7vw, 36px);
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .ayat-content p {
+        width: 80%;
+        font-size: clamp(11px, 3.2vw, 15px);
+        line-height: 1.7;
+    }
+}
+
+
+@media (max-width:480px){
+
+    .cover-content h1{
+        font-size:42px;
+    }
+
+    .hero-content h1{
+        font-size:46px;
+    }
+
+    .section-card h2{
+        font-size:22px;
+    }
+
+    .count-item{
+        width:100%;
+    }
+
+    .gallery-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item{
+        height:240px;
+    }
+
+     .ayat-content {
+        width: 58%;
+        top: 57%; /* DIPERBAIKI: dari 50% menjadi 57% untuk layar sangat kecil */
+    }
+
+    .ayat-content h3 {
+        font-size: clamp(22px, 6vw, 28px);
+        margin-bottom: 10px;
+    }
+
+    .ayat-content p {
+        width: 78%;
+        font-size: clamp(10px, 3vw, 13px);
+        line-height: 1.6;
+    }
+
+    #bottomNav {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+#bottomNav a {
+    padding: 7px 2px;
+}
+
+#bottomNav a i {
+    font-size: 18px;
+}
+
+#bottomNav a small {
+    font-size: 9px;
+}
+
+}
+
+@media(min-width:1200px){
+
+    #bottomNav{
+
+        max-width:900px;
+    }
+
+}
+
+/* =====================================
+   FLOWER TRANSITION
+===================================== */
+
+.flower-transition{
+    position:relative;
+    height:50px;
+    margin-top:-10px;
+    margin-bottom:-20px;
+    overflow:visible;
+}
+
+.flower-transition img{
+    position:absolute;
+    left:50%;
+    bottom:-35px;      /* bukan top */
+    transform:translateX(-50%);
+    width:min(550px,85vw);
 }

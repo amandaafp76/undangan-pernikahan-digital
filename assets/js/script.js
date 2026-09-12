@@ -7,6 +7,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const button = document.getElementById("openInvitation");
     const cover = document.getElementById("cover");
     const content = document.getElementById("mainContent");
+
+    const openingVideo = document.getElementById("openingVideo");
+    const weddingVideo = document.getElementById("weddingVideo");
+    const skipVideo = document.getElementById("skipVideo");
+
     const music = document.getElementById("music");
     const musicButton = document.getElementById("musicButton");
 
@@ -15,14 +20,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
         button.addEventListener("click", function () {
 
-            cover.style.display = "none";
-            content.style.display = "block";
-            document.querySelector('#bottomNav a[href="#hero"]').classList.add("active");
-            document.body.style.overflow = "auto";
+        cover.style.display = "none";
 
-            music.play();
+        content.style.display = "block";
+
+        document.body.style.overflow = "auto";
+
+        music.play();
+
+        weddingVideo.play().catch(function(error){
+
+            console.log("Video gagal diputar:", error);
 
         });
+
+    });
+
+    // ==========================
+    // SELESAI OPENING VIDEO
+    // ==========================
+
+    function showInvitation(){
+
+        openingVideo.style.display = "none";
+
+        content.style.display = "block";
+
+        document.querySelector('#bottomNav a[href="#hero"]').classList.add("active");
+
+    }
 
     }
 
@@ -94,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if(data.trim() === "success"){
 
                     const nama = form.nama.value;
-                    const pesan = form.pesan.value;
+                    const pesan = form.pesan.value || '';
                     const status = form.status.value;
 
                     const container = document.getElementById("wishContainer");
@@ -383,5 +409,128 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    const hero = document.getElementById("hero");
+
+    window.addEventListener("scroll", function(){
+
+        if(window.scrollY > 100){
+
+            hero.classList.add("show");
+
+        }
+
+    });
+
+});
+
+// ==========================
+// COPY REKENING - FIXED VERSION
+// ==========================
+
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Ambil semua tombol dengan class btn-copy
+    const copyButtons = document.querySelectorAll('.btn-copy');
+    
+    copyButtons.forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Ambil nomor rekening dari attribute data-rekening
+            const rekening = this.getAttribute('data-rekening');
+            
+            // Coba copy dengan Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(rekening)
+                    .then(function() {
+                        // Ubah teks tombol menjadi "Berhasil Disalin!"
+                        const originalText = button.textContent;
+                        button.textContent = '✓ Berhasil Disalin!';
+                        button.style.background = '#28a745';
+                        button.style.color = '#fff';
+                        
+                        // Kembalikan ke teks semula setelah 2 detik
+                        setTimeout(function() {
+                            button.textContent = originalText;
+                            button.style.background = '';
+                            button.style.color = '';
+                        }, 2000);
+                    })
+                    .catch(function(err) {
+                        console.error('Gagal menyalin: ', err);
+                        // Fallback: gunakan metode lama
+                        fallbackCopy(rekening, button);
+                    });
+            } else {
+                // Fallback untuk browser yang tidak support Clipboard API
+                fallbackCopy(rekening, button);
+            }
+        });
+    });
+    
+    // Fungsi fallback untuk copy (metode lama)
+    function fallbackCopy(text, button) {
+        // Buat input temporary
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        
+        try {
+            document.execCommand('copy');
+            const originalText = button.textContent;
+            button.textContent = '✓ Berhasil Disalin!';
+            button.style.background = '#28a745';
+            button.style.color = '#fff';
+            
+            setTimeout(function() {
+                button.textContent = originalText;
+                button.style.background = '';
+                button.style.color = '';
+            }, 2000);
+        } catch (err) {
+            console.error('Gagal menyalin: ', err);
+            alert('Gagal menyalin nomor rekening. Silakan salin manual: ' + text);
+        }
+        
+        document.body.removeChild(tempInput);
+    }
+    
+    // ==========================
+    // JUGA TAMBAHKAN: Copy dengan klik pada nomor rekening
+    // ==========================
+    
+    const rekeningElements = document.querySelectorAll('.nomor-rekening');
+    rekeningElements.forEach(function(el) {
+        el.style.cursor = 'pointer';
+        el.title = 'Klik untuk salin nomor rekening';
+        
+        el.addEventListener('click', function() {
+            const rekening = this.textContent.trim();
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(rekening)
+                    .then(function() {
+                        // Tampilkan notifikasi
+                        const originalText = this.textContent;
+                        this.textContent = '✓ Tersalin!';
+                        this.style.color = '#28a745';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.color = '';
+                        }, 2000);
+                    }.bind(this))
+                    .catch(function(err) {
+                        console.error('Gagal menyalin: ', err);
+                        fallbackCopy(rekening, this);
+                    }.bind(this));
+            } else {
+                fallbackCopy(rekening, this);
+            }
+        });
+    });
+    
 });
 
